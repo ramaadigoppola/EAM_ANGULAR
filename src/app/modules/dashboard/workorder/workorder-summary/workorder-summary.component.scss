@@ -1,0 +1,39 @@
+@import '../../../../../assets/scss/colors';
+
+.wo-summary {
+  overflow: hidden;
+}
+
+.text-Formate {
+  width: 27px;
+  height: 23px;
+  border-radius: 6px;
+  text-align: center;
+  color: $white;
+  margin-right: 5px;
+}
+
+.workorder-summary {
+  height: calc(100vh - 145px) !important;
+  overflow-y: auto !important;
+  padding: 20px 0px 20px 30px !important;
+}
+
+.form-actions {
+  justify-content: space-between !important;
+}
+
+.form-container-header {
+  position: relative;
+  margin-bottom: 1px;
+}
+
+.form-container-sub-header {
+  position: absolute;
+  right: 0px;
+  margin-right: 20px;
+}
+
+.padding-class {
+  padding-right: 6 rem !important;
+}

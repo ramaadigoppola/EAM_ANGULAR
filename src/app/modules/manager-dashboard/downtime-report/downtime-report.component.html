@@ -1,0 +1,16 @@
+
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid
+      [gridData]="gridData"
+      [columnDefinition]="columnDefs"
+      fileName="downtime"
+      headerName="DOWNTIME REPORT"
+      [viewPortHeight]="viewPortHeight"
+      [filterOpenComplete]="false"
+      [showCheckbox]="true"
+      checkboxLabel="Include Forklift"
+       multiSortKey="ctrl"
+      (gridReady)="onGridReady($event)"
+      (checkboxOptionChanged)="onCheckboxOptionChange($event)">
+    </app-common-data-grid>
+  </div>

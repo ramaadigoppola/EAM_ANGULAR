@@ -1,0 +1,18 @@
+applications:
+  - name: eam_efe_dev
+    memory: 218M
+    path: ./dist/EAM_EFE
+    disk_quota: 1024M
+    stack: cflinuxfs4
+    buildpacks:
+      - nodejs_buildpack
+    instances: 1
+    random-route: false
+    env:
+      TENANT_HOST_PATTERN: ^(.*)-eam_efe_dev.cfapps.us10.hana.ondemand.com
+      SESSION_TIMEOUT: 960
+    services:
+      - Xsuaa-Application
+      - Connectivity_Service_FE
+      - Destination_Service_FE
+      - FE_App_Log

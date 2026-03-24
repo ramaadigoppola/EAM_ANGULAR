@@ -1,0 +1,129 @@
+<div class="mat-dialog-title">
+  <span>{{ title }}</span>
+  <button mat-icon-button mat-dialog-close  class="close-button" (click)="close()"><mat-icon>close</mat-icon></button>
+</div>
+<mat-divider class="mat-dialog-divider"></mat-divider>
+
+<mat-dialog-content class="mat-dialog-content">
+  <!-- <div class="dialog-content-para"> -->
+
+  <div class="workorder-summary" *ngIf="formData">
+    <div class="form-container form-container-header">
+      <span [ngClass]="['text-Formate', getPriorityDisplay(formData?.PriorityText)]">
+        <ion-label>
+          {{ formData?.Priority ? displayPriority : '--' }}
+        </ion-label>
+      </span>
+      <p class="column headings">{{ formData.Equip_Desc || '--' }}</p>
+      <p class="column sub-headings form-container-sub-header">Reported By: {{ formData.ReportedByName || '--' }}</p>
+    </div>
+
+    <div class="form-container form-container-header">
+      <p class="column headings">{{ formData.NotifTypeDesc || '--'}}({{ formData.Notif_Number || '--'}})</p>
+      <p class="column sub-headings form-container-sub-header">Created On:
+        {{commonUtils.getFormattedDate(formData.CreatedDateTime) || '--'}}</p>
+    </div>
+
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Plant: {{formData.Maint_Plant || '--'}}-{{formData.PlantName || '--'}}</p>
+        <p class="sub-headings">Equipment: {{ formData.SuperiorEquip || '--' }}</p>
+        <p class="sub-headings">Sub-Equipment: {{ formData.Equip_Desc || '--' }}</p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Description: {{ formData.Description || '--' }}</p>
+      </div>
+    </div>
+
+    <p class="headings">ADDITIONAL INFORMATION</p>
+    <mat-divider class="divider"></mat-divider>
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Category: {{(formData?.NotifHdr_to_NotifItem &&
+          formData?.NotifHdr_to_NotifItem.results.length >
+          0 ? (formData?.NotifHdr_to_NotifItem.results[0].Item_Categ_text !== ''?
+          formData?.NotifHdr_to_NotifItem.results[0].Item_Categ_text : '--') : '--')}}</p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">FAILED COMPONENT: {{(formData?.NotifHdr_to_NotifItem &&
+          formData?.NotifHdr_to_NotifItem.results.length >
+          0 ? (formData?.NotifHdr_to_NotifItem.results[0].Part_text !== ''?
+          formData?.NotifHdr_to_NotifItem.results[0].Part_text : '--') : '--')}}</p>
+      </div>
+    </div>
+
+    <p class="headings">TIME</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Date Issue Detected: {{commonUtils.getFormattedDate(formData.NotifDateTime) || '--'}}
+        </p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Time Equip. Went Down: {{commonUtils.getFormattedDate(formData.CraneWentDownDateTime) ||
+          '--'}}</p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Est. Return to Service:
+          {{commonUtils.getFormattedDate(formData.EstReturnServiceDateTime)
+          || '--'}}</p>
+      </div>
+    </div>
+
+
+    <p class="headings">REQUEST DETAILS</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Request Type: {{formData?.Request_Type || '--'}}</p>
+        <p class="sub-headings">Required Start Date: {{startDate | date: 'MM/dd/yyyy'}}</p>
+      </div>
+
+      <div class="column">
+        <p class="sub-headings">Priority:
+          {{ (formData?.PriorityText?.split("-")[1]) || '--'}}</p>
+        <p class="sub-headings">Required Finish Date: {{finishDate | date: 'MM/dd/yyyy'}}</p>
+      </div>
+    </div>
+
+    <p class="headings">WHAT HAPPENED</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Issue: {{(formData?.NotifHdr_to_NotifItem &&
+          formData?.NotifHdr_to_NotifItem.results.length
+          >
+          0 ? (formData?.NotifHdr_to_NotifItem.results[0].Issue_text !== ''?
+          formData?.NotifHdr_to_NotifItem.results[0].Issue_text : '--') : '--')}}</p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Cause: {{(formData?.NotifHdr_to_NotifItem &&
+          formData?.NotifHdr_to_NotifItem.results.length
+          >
+          0 ? (formData?.NotifHdr_to_NotifItem.results[0].cause_categtext !== ''?
+          formData?.NotifHdr_to_NotifItem.results[0].cause_categtext : '--') : '--')}}</p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Activity: {{(formData?.NotifHdr_to_NotifItem &&
+          formData?.NotifHdr_to_NotifItem.results.length >
+          0 ? (formData?.NotifHdr_to_NotifItem.results[0].Acitivi_categtext !== ''?
+          formData?.NotifHdr_to_NotifItem.results[0].Acitivi_categtext : '--') : '--')}}</p>
+      </div>
+    </div>
+
+    <p class="headings">ADDITIONAL DETAILS</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div *ngFor="let line of additionalDetails; let i=index">
+        <p class="sub-headings">{{line}}</p>
+      </div>
+    </div>
+
+  </div>
+</mat-dialog-content>

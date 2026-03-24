@@ -1,0 +1,66 @@
+.mat-dialog-form {
+    height: calc(100vh - 205px) !important;
+    overflow-y: auto !important;
+  }
+  
+  .close-icon {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: red;
+  }
+  
+  .mat-chip {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 1vh;
+    padding: .5vh 0vh .5vh .5vh;
+    margin-right: 2vh;
+    margin-top: 1vh;
+  }
+  
+  .mat-chip-list {
+    padding: 0px !important;
+    .mat-chip {
+        background-color: #22bcb5;
+        border: .0625rem solid #22bcb5;
+    }
+  }
+  
+  .mat-chip-string:hover {
+    color: #fff !important;
+  }
+  .mat-icon:hover {
+    color: #000 !important;
+  }
+  
+  .delete-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    color: red;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+  }
+  
+  .delete-btn:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .delete-btn:focus {
+    outline: none;
+  }
+    
+  .mat-dialog-content {
+    height: auto;
+    // overflow-y: auto !important;
+    margin: 18px;
+  }
+  
+  .divider{
+    margin-bottom: 2rem;
+  }

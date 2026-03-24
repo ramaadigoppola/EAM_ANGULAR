@@ -1,0 +1,268 @@
+<mat-toolbar class="form-header">
+    {{ type === 'CREATE' ? 'Create Work Order' : 'Edit Work Order' }}
+</mat-toolbar>
+<!-- Need to create enum's for all hardcoded WOTypes 028,031,024 and test thoughly! -->
+<div class="work-order-create">
+    <form [formGroup]="workOrderForm">
+        <!-- REQUIRED INFORMATION Starts -->
+        <div class="form-section">
+            <h6 class="form-section-header">REQUIRED INFORMATION</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="column">
+                    <!-- Work Order TYPE -->
+                    <ng-container *ngIf="woType !== '028' &&  woType !== '031'; else facilitiesWorkOrderType">
+                        <ns-auto-complete-dropdown [form]="workOrderForm" labelName="WORK ORDER TYPE" [required]="true"
+                            [inputValues]="workOrderTypeList" inputValueLabel="text"
+                            fieldFormControlName="workOrderType" (selectChange)="onWorkOrderTypeChange($event)"
+                            [disabled]="type !== 'CREATE'">
+                        </ns-auto-complete-dropdown>
+                    </ng-container>
+                    <ng-template #facilitiesWorkOrderType>
+                        <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="workOrderForm"
+                            labelName="WORK ORDER TYPE" fieldFormControlName="workOrderType" [required]="true">
+                        </ns-form-control>
+                    </ng-template>
+
+                    <!-- EQUIPMENT -->
+                    <ng-container *ngIf="woType !== '028'; else facilitiesEquipment">
+                        <ns-auto-complete-dropdown [form]="workOrderForm" labelName="EQUIPMENT" [required]="true"
+                            [inputValues]="equipmentList" inputValueLabel="EQKTX" fieldFormControlName="equipment"
+                            (selectChange)="onEquipmentChange($event)" [disabled]="type === 'UPDATE'?true:false">
+                        </ns-auto-complete-dropdown>
+                    </ng-container>
+                    <ng-template #facilitiesEquipment>
+                        <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="workOrderForm"
+                            labelName="EQUIPMENT" fieldFormControlName="equipment" [required]="true"
+                            [placeholder]="equipmentFacility">
+                        </ns-form-control>
+                    </ng-template>
+
+
+                    <!-- INTERVAL -->
+                    <ns-auto-complete-dropdown [form]="workOrderForm" *ngIf="woType === '024'" labelName="INTERVAL"
+                        [inputValues]="intervalList" inputValueLabel="label" fieldFormControlName="interval"
+                        [required]="true">
+                    </ns-auto-complete-dropdown>
+                    <!-- SUB EQUIPMENT -->
+                    <ns-auto-complete-dropdown [form]="workOrderForm" *ngIf="woType !== '028' && woType !== '024'"
+                        labelName="SUB EQUIPMENT" [inputValues]="subEquipmentList" inputValueLabel="EQKTX"
+                        fieldFormControlName="subEquipment" [disabled]="!workOrderForm.get('subEquipment')?.enabled">
+                    </ns-auto-complete-dropdown>
+                </div>
+
+                <div class="column">
+                    <!-- SHORT DESCRIPTION -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" *ngIf="woType !== '024'"
+                        [form]="workOrderForm" labelName="PLEASE PROVIDE A SHORT DESCRIPTION"
+                        fieldFormControlName="shortDescription" [rows]="12" placeholder="Enter Description"
+                        [textAreaResize]="false" [required]="true" [characterLimit]="40" [disabled]="woType === '031'">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL INFORMATION -->
+        <div class="form-section" *ngIf="woType !== '028'">
+            <h6 class="form-section-header">ADDITIONAL INFORMATION</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row" *ngIf="woType !== '024'">
+                <!-- Request Type -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="REQUEST TYPE"
+                        inputValueLabel="Kurztext" [inputValues]="requestType" fieldFormControlName="requestType">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <!-- Reported By -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="REPORTED BY" [inputValues]="reportedBy"
+                        inputValueLabel="NameText" fieldFormControlName="reportedBy">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+            <div class="row">
+                <!-- WO Status -->
+                <div class="column">
+                    <!-- <ns-auto-complete-dropdown [form]="workOrderForm"
+                        labelName="WO STATUS"
+                        inputValueLabel="wostatus"
+                        fieldFormControlName="categoryPart">
+                    </ns-auto-complete-dropdown> -->
+                    <ns-multi-select-dropdown [form]="workOrderForm" labelName="WO STATUS"
+                        [inputValues]="woorderStatusCodes" inputValueLabel="StatusTxt" [multiple]="true"
+                        fieldFormControlName="wostatus">
+                    </ns-multi-select-dropdown>
+                </div>
+                <div class="column">
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TIME -->
+        <div class="form-section">
+            <h6 class="form-section-header">TIME</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <!-- DATE ISSUE DETECTED -->
+                <div class="custom-column col-4" *ngIf="woType !== '024'">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" [form]="workOrderForm"
+                        [required]="woType !== '024' ? true : false" labelName="DATE ISSUE DETECTED"
+                        fieldFormControlName="dateIssueDetected">
+                    </ns-form-control>
+                </div>
+                <!-- TIME EQUIPMENT WENT DOWN -->
+                <div class="custom-column col-4">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" [form]="workOrderForm"
+                        labelName="TIME EQUIPMENT WENT DOWN" fieldFormControlName="equipWentDown" [required]="true"
+                        [startDateTime]="woType === '024' ? workOrderForm.get('equipWentDown')?.value : workOrderForm.get('dateIssueDetected')?.value"
+                        maxErrormessage="The date should not be earlier than Date Issue Detected">
+                    </ns-form-control>
+                </div>
+                <!-- ESTIMATED RETURN TO SERVICE -->
+                <div class="custom-column col-4">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" [form]="workOrderForm"
+                        labelName="ESTIMATED RETURN TO SERVICE" fieldFormControlName="estReturnToService"
+                        [required]="true" [startDateTime]="workOrderForm.get('equipWentDown')?.value"
+                        maxErrormessage="The date should not be earlier than Time Equip. Went Down">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <!-- REQUEST DETAILS -->
+        <div class="form-section" *ngIf="woType !== '028'">
+            <h6 class="form-section-header">REQUEST DETAILS</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <!-- Work Center -->
+                <div class="column">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="workOrderForm"
+                        labelName="WORK ORDER TYPE" fieldFormControlName="workOrderCenter" [required]="true"
+                        [disabled]="true">
+                    </ns-form-control>
+                </div>
+                <!-- PRIORITY -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="PRIORITY" [inputValues]="priorityList"
+                        inputValueLabel="label" fieldFormControlName="priority"
+                        (selectChange)="onPriorityChange($event)" [disabled]="woType === '024'?true:false">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+            <div class="row">
+                <!-- BASIC START DATE -->
+                <div class="column">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATE" [form]="workOrderForm"
+                        labelName="BASIC START DATE" fieldFormControlName="basicSatrtDate">
+                    </ns-form-control>
+                </div>
+                <!-- BASIC END DATE -->
+                <div class="column">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATE" [form]="workOrderForm"
+                        [startDate]="workOrderForm.get('basicSatrtDate')?.value" labelName="BASIC END DATE"
+                        fieldFormControlName="basicEndDate" [required]="true">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHAT HAPPENED -->
+        <div class="form-section" *ngIf="woType !== '028' && woType !== '024'">
+            <h6 class="form-section-header">WHAT HAPPENED</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <!-- ISSUE-->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="ISSUE" inputValueLabel="Kurztext"
+                        [inputValues]="issueCodes" fieldFormControlName="issue"
+                        [required]="woType==='021' ? true : false">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <!-- CATEGORY -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="CATEGORY" inputValueLabel="Kurztext"
+                        [inputValues]="categoryList" fieldFormControlName="category"
+                        (selectChange)="onCategoryChange($event)" [required]="woType==='021'?true:false">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+            <div class="row">
+                <!-- CAUSE -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="CAUSE" [inputValues]="causeCodes"
+                        inputValueLabel="Kurztext" [disabled]="true" fieldFormControlName="cause"
+                        [required]="workOrderForm.get('issue')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <!-- Part -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="Part" [inputValues]="categoryPartList"
+                        inputValueLabel="Kurztext" [disabled]="true" fieldFormControlName="categoryPart"
+                        [required]="workOrderForm.get('category')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+            <div class="row">
+                <!-- ACTIVITY -->
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="workOrderForm" labelName="ACTIVITY" [inputValues]="activityCodes"
+                        inputValueLabel="Kurztext" [disabled]="true" fieldFormControlName="activity"
+                        [required]="workOrderForm.get('cause')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="column">
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL DETAILS -->
+        <div class="form-section" *ngIf="woType !== '028'">
+            <h6 class="form-section-header">ADDITIONAL DETAILS</h6>
+            <mat-divider class="divider"></mat-divider>
+            <div class="row">
+                <div class="column" *ngIf="type === 'UPDATE'">
+                    <!-- Previous Details -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" [form]="workOrderForm"
+                        labelName="PREVIOUS DETAILS" placeholder="Enter Description" fieldFormControlName="previousData"
+                        [rows]="20" [textAreaResize]="false" [characterLimit]="maxNumber"
+                        [displayCharacterLimit]="false" [disabled]="true">
+                    </ns-form-control>
+                </div>
+                <div class="column">
+                    <!-- PLEASE PROVIDE ADDITIONAL DETAILS -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" [form]="workOrderForm"
+                        labelName="PLEASE PROVIDE ADDITIONAL DETAILS" placeholder="Enter Description"
+                        fieldFormControlName="additionalDetails" [rows]="20" [textAreaResize]="false"
+                        [characterLimit]="maxNumber" [displayCharacterLimit]="false">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <!-- ATTACHMENTS -->
+        <div class="form-section" *ngIf="woType !== '028' && type === 'CREATE' && uploadFlag === 'X'">
+            <h6 class="form-section-header">ATTACHMENTS</h6>
+            <mat-divider class="divider"></mat-divider>
+            <div class="row">
+                <div class="column">
+                    <app-upload-attachment></app-upload-attachment>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="form-actions ns-ui-button-group">
+    <ns-button name="CANCEL" [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE" (buttonClick)="cancelWO()">
+    </ns-button>
+    <ns-button [name]="type === 'CREATE' ? 'CREATE WORK ORDER' : 'UPDATE WORK ORDER'" [buttonStyle]="buttonStyle.ACCENT"
+        [disabled]="workOrderForm.invalid" (buttonClick)="createNewWO()">
+    </ns-button>
+</div>

@@ -1,0 +1,124 @@
+@use '../colors' as ns-ui-colors;
+
+.ns-ui-button-group {
+
+  display: inherit;
+
+  .mat-mdc-raised-button {
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+  }
+}
+
+.ns-ui-button {
+  letter-spacing: 1.2px !important;
+  height: 2rem !important;
+  min-height: 2rem !important;
+  line-height: 2rem !important;
+  font-size: 13px !important;
+  border: none;
+
+  &.mat-button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  // Disabled button
+  &.mat-button,
+  &.mat-raised-button {
+    &.mat-button-disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.ns-ui-button-accent {
+  color: $button-black !important;
+  text-shadow: 0 0 black !important;
+
+  &:hover {
+    background-color: map-get(ns-ui-colors.$ns-gold, 500) !important;
+  }
+
+  &:active,
+  &:focus {
+    background-color: map-get(ns-ui-colors.$ns-gold, 600) !important;
+  }
+
+  .mat-ripple-element {
+    opacity: 0.5;
+  }
+
+}
+
+
+.ns-ui-button-primary {
+  color: $button-black !important;
+  text-shadow: 0 0 black !important;
+
+  background-color: transparent !important;
+  border: 1px solid $gold;
+
+  .mat-ripple-element {
+    opacity: 0.1;
+  }
+}
+
+.ns-ui-button-ghost-destructive {
+  background-color: transparent !important;
+  color: $danger !important;
+  border-color: $danger !important;
+  padding: 8px 8px;
+
+  .mat-button-focus-overlay {
+    background-color: transparent;
+  }
+
+  &:hover {
+    color: $danger-dark !important;
+    background-color: $white !important;
+  }
+
+}
+
+.ns-ui-button-ghost-accent{
+  background-color: $white !important;
+  border: 1.5px solid $gold !important;
+  padding: 8px 8px !important;
+  color: #333333 !important;
+  text-shadow: 0 0 black !important;
+
+  .mat-button-focus-overlay {
+    background-color: transparent;
+  }
+
+  &:hover {
+    color: $black !important;
+  }
+}
+
+.ns-ui-button-ghost-success {
+  background-color: transparent !important;
+  color: $green !important;
+  border-color: $green !important;
+  padding: 8px 8px;
+
+  .mat-button-focus-overlay {
+    background-color: transparent;
+  }
+
+  &:hover {
+    color: $green !important;
+    background-color: $white !important;
+  }
+
+}

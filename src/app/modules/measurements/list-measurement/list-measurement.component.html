@@ -1,0 +1,11 @@
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid
+      [gridData]="gridData"
+      [columnDefinition]="columnDefs"
+      headerName="Measurements"
+      [viewPortHeight]="viewPortHeight" 
+      (rowClicked)="selectHandler($event)"
+      [filterOpenComplete]="false"
+      [isMeasurementViewReport]="isMeasurementViewReport">
+    </app-common-data-grid>
+  </div>

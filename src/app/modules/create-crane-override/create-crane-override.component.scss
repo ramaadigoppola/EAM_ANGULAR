@@ -1,0 +1,42 @@
+.craneoverride-create {
+    height: calc(100vh - 136px) !important;
+    overflow-y: auto !important;
+    padding: 20px 30px !important;
+}
+
+.row.justify-center {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .equipment-center {
+    width: 1000%; /* Adjust based on the desired size of the dropdown */
+  }
+  .form-header {
+    font-size: 1.2rem; /* Decrease the font size of the header */
+}
+
+.equipment-center, .column, .custom-column {
+    max-width: 50%; /* Adjust the width of columns for better fit */
+}
+
+.grid_height{
+  height: 22rem;
+}
+
+.form-section {
+  .form-columns {
+    display: flex;
+    justify-content: space-between; /* Ensure columns are spaced out */
+    margin-top: 10px; /* Add spacing between header and form fields */
+    
+    .column {
+      flex: 1; /* Each column will take equal space */
+      margin-right: 15px; /* Add spacing between columns */
+      
+      &:last-child {
+        margin-right: 0; /* Remove margin from the last column */
+      }
+    }
+  }
+}

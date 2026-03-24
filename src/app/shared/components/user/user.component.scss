@@ -1,0 +1,27 @@
+//@import 'app/modules/base/base.component.scss';
+
+
+.matIconSize {
+  font-size: 40px !important;
+}
+
+.circle {
+  border-radius: 50%;
+  height: 3rem;
+  width: 3rem;
+  border: 1px solid #F4BA05;
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 7px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.paddingLeft{
+  padding-left: 0.6rem !important;
+}
+
+.paddingTop{
+  padding-top: 0.6rem !important;
+}

@@ -1,0 +1,63 @@
+@import '../../../../assets/scss/colors';
+
+.pm-planner-header {
+  background-color: $medium-gray !important;
+  color: #FFFFFF !important;
+  height: 45px !important;
+  font-size: 16px !important;
+}
+
+.pm-planner-filters {
+  height: 45px !important;
+  font-size: 16px !important;
+  padding: 0px 25px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.left-section {
+  flex: 2; 
+}
+
+.center-section {
+  flex: 1; 
+}
+
+.right-section {
+  flex: 1; 
+  text-align: right;
+}
+
+.calendar-container {
+  //Height for month adjusted here, week view adjusted in styles.scss
+  //height: calc(100vh - 190px); 
+  overflow-x: hidden; 
+  margin: 10px 25px;
+}
+
+.btn-group .btn {
+  background-color: $light-gold; 
+  color: $black; 
+  border: 1px solid $gold; 
+}
+
+.btn-group .btn.active {
+  background-color: $gold; 
+  color: $black; 
+}
+
+//Month & Year picker
+
+.pm-planner-form-field {
+  margin-top: 20px;
+  width: 50%;
+}
+
+.example-month-picker .mat-calendar-period-button {
+  pointer-events: none;
+}
+
+.example-month-picker .mat-calendar-arrow {
+  display: none;
+}
+

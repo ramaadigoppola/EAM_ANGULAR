@@ -1,0 +1,20 @@
+ <!-- 
+  Work Order List UI Component
+  Created By: YXJ1R (Pallabi)
+  Story: EFEINT2-1411
+-->
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid
+      [gridData]="gridData"
+      [columnDefinition]="columnDefs"
+      fileName="terminal"
+      headerName="Terminal"
+      [viewPortHeight]="viewPortHeight"
+      [filterOpenComplete]="false"
+      [showCheckbox]="true"
+      checkboxLabel="Include Forklift"
+       multiSortKey="ctrl"
+      (gridReady)="onGridReady($event)"
+      (checkboxOptionChanged)="onCheckboxOptionChange($event)">
+    </app-common-data-grid>
+  </div>

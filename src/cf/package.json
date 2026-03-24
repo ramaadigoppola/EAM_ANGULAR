@@ -1,0 +1,17 @@
+{
+    "name": "EAM_EFE",
+    "version": "2.0",
+    "description": "EAM Field Equipment",
+    "scripts": {
+      "start": "node node_modules/@sap/approuter/approuter.js",
+      "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "Rama A",
+    "license": "ISC",
+    "dependencies": {
+      "@sap/approuter": "^16.4.2",
+      "axios": "^1.6.8",
+      "passport": "^0.7.0",
+      "semver": "7.6.2"
+    }
+  }

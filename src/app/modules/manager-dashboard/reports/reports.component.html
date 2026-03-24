@@ -1,0 +1,33 @@
+<div class="tiles-container" *ngIf="!isChildRoute">
+    <div class="row row-container">
+      <div class="col-md-6 card-margin" *ngFor="let card of managerReportCards">
+        <mat-card class="reports-card" matRipple [matRippleDisabled]="card.actions" (click)="onCardClick(card)">
+          <mat-card-header>
+            <mat-card-title class="card-title">{{card.title | uppercase}}</mat-card-title>
+            <mat-card-subtitle class="card-subtitle">{{card.subTitle}}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content *ngIf="card.count || card.countLabel || card.footerInfo">
+            <span class="card-content">{{card.count}}</span>
+            <span class="card-content-child">{{card.countLabel}}</span>
+            <div class="card-subtitle">
+              {{card.footerInfo}}
+            </div>
+          </mat-card-content>
+          <mat-card-actions class="card-actions" *ngIf="card.actions">
+            <div class="ns-ui-button-group">
+              @for (item of card.actions; track $index) {
+              <!-- <button mat-button class="ns-ui-button ns-ui-button-accent btn-custom">{{item.name}}</button> -->
+              <ns-button [name]="item.name" [buttonStyle]="buttonStyle.ACCENT" [customBtnDashboard]="true"
+                (buttonClick)="onActionButtonClick(item)">
+              </ns-button>
+              }
+            </div>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <div class="reports-children" *ngIf="isChildRoute">
+    <router-outlet></router-outlet>
+  </div>

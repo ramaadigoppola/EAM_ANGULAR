@@ -1,0 +1,13 @@
+@import '../../../../assets/scss/colors';
+
+.footer {
+    color: #32363a !important;
+    font-size: 16px;
+    text-align: center;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    position: fixed;
+    //background-color: #333; /* Background color */
+    text-align: center;
+    width: calc(100vw - 260px);
+    border-top: 1px solid $gray;
+}

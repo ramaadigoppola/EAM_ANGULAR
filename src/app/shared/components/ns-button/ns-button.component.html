@@ -1,0 +1,26 @@
+<button mat-stroked-button
+        id="{{name}}-form"
+        class="ns-ui-button"
+        [ngClass]="{'ns-ui-button-ghost-primary': buttonStyle.includes('PRIMARY'),
+                    'ns-ui-button-ghost-accent' : buttonStyle.includes('ACCENT'),
+                    'ns-ui-button-ghost-destructive' : buttonStyle.includes('DESTRUCTIVE'),
+                    'ns-ui-button-ghost-success' : buttonStyle.includes('SUCCESS')}"
+        *ngIf="buttonStyle?.includes('GHOST')"
+        (click)="onClick()"
+        [disabled]="disabled">
+  {{ name }}
+</button>
+
+<button mat-raised-button
+        class="ns-ui-button"
+        [color]="buttonStyle.includes('ACCENT') ? 'accent' : ''"
+        [ngClass]="{'ns-ui-button-primary': buttonStyle.includes('PRIMARY'),
+                    'ns-ui-button-accent' : buttonStyle.includes('ACCENT'),
+                    'ns-ui-button-dashboard': customBtnDashboard}"
+        id="{{name}}-form"
+        *ngIf="!buttonStyle?.includes('GHOST') &&
+              (buttonStyle?.includes('ACCENT') || buttonStyle.includes('PRIMARY'))"
+        (click)="onClick()"
+        [disabled]="disabled">
+  {{ name }}
+</button>

@@ -1,0 +1,67 @@
+@import '../../../../../assets/scss/colors';
+
+.work-plan {
+  padding: 20px 30px !important;
+}
+
+.form-container-header {
+  position: relative;
+  margin-bottom: 1px;
+}
+
+.form-container-sub-header {
+  position: absolute;
+  right: 0px;
+  margin-right: 20px;
+}
+
+.text-Formate{
+  background-color: $danger;
+  width: 27px;
+  height: 23px;
+  border-radius: 6px;
+  text-align: center;
+  color: $white;
+  margin-right: 5px;
+}
+
+.table-toolbar {
+  padding: 0px !important;
+  background-color: white;
+  height: 38px;
+}
+
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%; 
+    border: 1px solid black; 
+    margin-right: 8px; 
+    vertical-align: middle;
+}
+
+.material-icons {
+  font-size: 20px !important;
+}
+.attachment-icon {
+  transition: color 0.3s ease;
+}
+
+.attachment-icon:hover {
+  color: #555;
+}
+
+.attachment-tooltip {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  z-index: 1000;
+  max-width: 250px;
+  font-size: 14px;
+}
+

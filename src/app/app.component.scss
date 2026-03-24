@@ -1,0 +1,41 @@
+.container-fluid {
+    //height: -webkit-fill-available;
+    padding: 0px;
+    height: calc(100vh - 56px);
+}
+
+.navbar {
+    background-color: #333333;
+    width: 280px;
+    background-blend-mode: soft-light;
+    height: -webkit-fill-available;
+    //color: #CBD5E0;
+}
+
+.mat-drawer-content {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    overflow-y: hidden;
+}
+
+.mat-drawer-content-width {
+    margin-left: 280px;
+}
+
+.mat-drawer-content-width-zero {
+    margin-left: 0px !important;
+}
+
+.mat-drawer {
+    padding: 0px !important;
+}
+
+.footer {
+    margin-top: auto;
+    margin-left: auto;
+}
+
+.spinner-message{
+    color:white;
+}

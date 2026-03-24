@@ -1,0 +1,41 @@
+// Apply spacing between the grid and other UI elements
+.grid-spacing {
+    margin-top: 10px !important;
+  }
+  
+  /* Example styling for priority cells */
+  .priority {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  
+  .high-priority {
+    background-color: #ff4d4f;
+    color: #fff;
+  }
+  
+  .medium-priority {
+    background-color: #faad14;
+    color: #fff;
+  }
+  
+  .very-high-priority {
+    background-color: #d32029;
+    color: #fff;
+  }
+  
+  .low-priority {
+    background-color: #52c41a;
+    color: #fff;
+  }
+  
+  /* Additional styles for the arrow icon cell */
+  .icon-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  

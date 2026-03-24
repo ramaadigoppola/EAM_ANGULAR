@@ -1,0 +1,12 @@
+<!-- <mat-toolbar class="Summary-header">Work Order Details</mat-toolbar> -->
+<mat-tab-group animationDuration="0ms" (selectedTabChange)="onTabChange($event)">
+    <!-- Tab for WORK ORDER SUMMARY -->
+    <mat-tab label="WORK ORDER SUMMARY">
+        <app-workorder-summary [activeTab]="selectedTab"></app-workorder-summary>
+    </mat-tab>
+
+    <!-- Tab for WORK PLAN -->
+    <mat-tab label="WORK PLAN">
+        <app-workplan></app-workplan>
+    </mat-tab>
+</mat-tab-group>

@@ -1,0 +1,50 @@
+<div class="filter-section">
+    <div class="row">
+        <ng-container *ngIf="showEquipmentDropdown">
+            <div class="col-sm-3">
+              <ns-auto-complete-dropdown
+                [form]="filterForm"
+                labelName="EQUIPMENT"
+                [required]="true"
+                [inputValues]="equipmentList"
+                inputValueLabel="EQKTX"
+                fieldFormControlName="equipment"
+                (selectChange)="onEquipmentChange($event)">
+              </ns-auto-complete-dropdown>
+            </div>
+          </ng-container>
+        <div class="col-sm-3">
+            <ns-form-control 
+                [typeOfControl]="CONTROL_TYPE.DATE" 
+                [form]="filterForm" 
+                labelName="Start Date"
+                fieldFormControlName="startDate"
+                [required]="true"
+                [startDate]="startMinDate"
+                [endDate]="startMaxDate"
+                [fieldCustomErrorMessage]="customErrorMessage"
+                (dateChange)="onDateChange('startDate')">
+            </ns-form-control>
+        </div>
+        <div class="col-sm-3">
+            <ns-form-control 
+                [typeOfControl]="CONTROL_TYPE.DATE" 
+                [form]="filterForm" 
+                labelName="End Date"
+                fieldFormControlName="endDate"
+                [required]="true"
+                [startDate]="endMinDate"
+                [endDate]="endMaxDate"
+                [fieldCustomErrorMessage]="customErrorMessage"
+                (dateChange)="onDateChange('endDate')">
+            </ns-form-control>
+        </div>
+        <div class="col-md-3" style="margin-top: 28px;">
+            <ns-button 
+                name="Go"
+                [buttonStyle]="buttonStyle.ACCENT"
+                (buttonClick)="filterButtonClick()">
+            </ns-button>
+        </div>
+    </div>
+  </div>

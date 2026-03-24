@@ -1,0 +1,33 @@
+<div class="home-container" *ngIf="showHomePage">
+
+    <img src="../../../../assets/images/Norfolk1.jpeg" alt="Norfolk Southern" class="background-image" />
+
+    <div class="cards-container">
+        <mat-card matRipple class="ns-ui-card-flat-border home-card" style="margin-right: 10px !important;"
+            (click)="openPlantLocations()">
+            <mat-card-header>
+                <mat-card-title class="mat-card-title">FIELD EQUIPMENT</mat-card-title>
+                <mat-card-subtitle>Terminals</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                &nbsp;
+            </mat-card-content>
+            <mat-card-actions style="justify-content: left">
+                <img src="../../../../assets/images/Field_Equipment.PNG" style="height: 48px;" />
+            </mat-card-actions>
+        </mat-card>
+        <mat-card matRipple class="ns-ui-card-flat-border home-card"
+            style="margin-left: 10px !important;" (click)="openAllPlantLocations()">
+            <mat-card-header>
+                <mat-card-title class="mat-card-title">MANAGER DASHBOARD</mat-card-title>
+                <mat-card-subtitle>Reports</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+            </mat-card-content>
+            <mat-card-actions style="justify-content: left">
+                <img src="../../../../assets/images/Reports.jpeg" style="height: 48px;"/>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+</div>

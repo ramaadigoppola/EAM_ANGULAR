@@ -1,0 +1,18 @@
+<app-filter-section 
+    [startDate]="todaysDate" 
+    [endDate]="date7DaysFuture" 
+    (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+<div class="flex-fill overflow-hidden grid-spacing">
+  <app-common-data-grid [gridData]="gridData" 
+      [columnDefinition]="columnDefs" 
+      fileName="PM Tracker List"
+      headerName="PM Tracker List" 
+      [viewPortHeight]="viewPortHeight" 
+      [filterOpenComplete]="false"
+      [showPMPlannerbtn]="showPMPlannerbtn"
+      (filterOptionChanged)="onFilterOptionChange($event)"
+      (rowClicked)="addPMPlanner($event)"
+      (pmPlannerBtnClick)="addPMPlanner($event)">
+  </app-common-data-grid>
+</div>

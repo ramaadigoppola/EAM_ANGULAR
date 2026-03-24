@@ -1,0 +1,96 @@
+@use '../colors' as ns-ui-colors;
+
+.mat-calendar-body-active {
+    .mat-calendar-body-today {
+        background-color: $gold !important;
+    }
+}
+
+
+//form-control styles (Input, Select)
+
+.ns-input-container {
+
+    .form-field-label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    //Select dropdown
+    .ns-ui-select-dropdown {
+        width: 100% !important;
+    }
+
+    .empty-select .mat-mdc-text-field-wrapper:not(.mdc-text-field--disabled) {
+        background-color: #F4BA051A !important;
+    }
+
+    .empty-select .mat-mdc-text-field-wrapper:not(.mdc-text-field--disabled) {
+        background-color: #F4BA051A !important;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled){
+        background-color: #F4BA051A !important;
+    }
+
+    //Input - text, textarea
+    .ns-ui-form-field {
+        width: 100% !important;
+    }
+
+    .mat-mdc-form-field-flex {
+        height: 35px !important;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-top: 5px !important;
+    }
+
+    //Apply border radius to zero and border color to gold
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+        border-radius: 0px !important;
+        border-color: $gold;
+    }
+
+    /* Change the border hover color */
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__leading,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__notch,
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__trailing {
+        border-color: gold !important;
+    }
+
+}
+
+.mat-error {
+    width: 100%;
+    margin-top: 8px;
+    margin-left: 55px;
+}
+
+.mat-mdc-form-field-hint-wrapper{
+    padding: 0px !important;
+}
+
+.mat-mdc-form-field-error-wrapper {
+    padding: 0px !important;
+}
+
+.text-area-no-resize {
+    resize: none !important;
+}
+
+.mdc-text-field--disabled {
+    background-color: #BFBFBF3A !important;
+    opacity: 0.7 !important;
+}
+
+
+
+//Hide input tailends 
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

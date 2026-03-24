@@ -1,0 +1,27 @@
+@import '../../../../assets/scss/colors';
+
+.btnDialogActions {
+    margin-right: 15px;
+}
+
+.close-icon {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close-icon {
+    color: $gold;
+    transition: color 0.3s ease;
+}
+
+.close-icon:hover mat-icon {
+    color: $gold;
+}
+
+.body-content {
+    padding: 0px 24px !important;
+}

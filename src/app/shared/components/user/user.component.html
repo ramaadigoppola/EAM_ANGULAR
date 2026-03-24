@@ -1,0 +1,16 @@
+    <span class="pr-md-5 pr-lg-5 circle" *ngIf="userFullName">
+        <div class="d-flex cursor-pointer" [matMenuTriggerFor]="menu">
+            <h4 class="text-white paddingLeft paddingTop">{{userFullName | nameToInitials}}</h4>
+        </div>
+        <mat-menu #menu="matMenu" class="menu-profile">
+            <mat-list>
+                <mat-list-item>Full Name: {{userInfo?.lastname}}, {{userInfo?.firstname}} </mat-list-item>
+                <mat-divider></mat-divider>
+                <mat-list-item>Racf ID: {{userInfo?.name}}</mat-list-item>
+                <mat-divider></mat-divider>
+                <mat-list-item>
+                <button (click)="onLogoutClick()">Logout</button>
+                </mat-list-item>
+            </mat-list>
+        </mat-menu>
+    </span>

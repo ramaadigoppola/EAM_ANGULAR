@@ -1,0 +1,17 @@
+<app-filter-section
+      [startDate]="date7DaysAgo"
+      [endDate]="todaysDate"
+      (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+<div class="flex-fill overflow-hidden grid-spacing">
+  <app-common-data-grid
+      [gridData]="gridData"
+      [columnDefinition]="columnDefs"
+      fileName="Operation List Report"
+      headerName="Operation List"
+      [viewPortHeight]="viewPortHeight"
+      [filterOpenComplete]="false"
+      [columnsToExportRaw]="columnsToExportRaw"
+      (filterOptionChanged)="onFilterOptionChange($event)">
+  </app-common-data-grid>
+</div>

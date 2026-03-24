@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+@use 'colors' as colors;
+@use 'fonts' as fonts;
+
+@include mat.core();
+
+$accns-app-primary: mat.define-palette(colors.$ns-grey, 900);
+$accns-app-accent: mat.define-palette(colors.$ns-gold, 700);
+$accns-app-warn: mat.define-palette(colors.$ns-red, 700); // The warn palette is optional (defaults to red).
+
+$accns-app-typography: mat.define-typography-config(
+  $font-family: 'Lato, sans-serif',
+  $headline-1: mat.define-typography-level(72px, 28px, 300),
+  $body-1: mat.define-typography-level(14px, 20px, 400),
+);
+
+// Step 2: Define the theme using the palettes
+$accns-app-theme: mat.define-light-theme((
+  color: (
+    primary: $accns-app-primary,
+    accent: $accns-app-accent,
+    warn: $accns-app-warn,
+  ),
+  typography: $accns-app-typography,
+  density: 0, // Optional: Customize density
+));
+
+// Step 3: Include the theme in your styles
+@include mat.all-component-themes($accns-app-theme);

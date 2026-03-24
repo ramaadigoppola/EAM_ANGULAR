@@ -1,0 +1,17 @@
+applications:
+  - name: eam_efe_preprod
+    memory: 218M
+    path: ./dist/EAM_EFE
+    disk_quota: 1024M
+    stack: cflinuxfs4
+    buildpacks:
+      - nodejs_buildpack
+    instances: 1
+    env:
+      TENANT_HOST_PATTERN: ^(.*)-eam_efe_preprod.cfapps.us10.hana.ondemand.com
+      SESSION_TIMEOUT: 960
+    services:
+      - Xsuaa-Application
+      - Connectivity_Service_FE
+      - Destination_Service_FE
+      - App_Log_FE

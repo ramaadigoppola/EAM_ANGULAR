@@ -1,0 +1,47 @@
+@import '../../../../assets/scss/colors';
+
+.tiles-container {
+    padding: 0px 10px;
+    height: calc(100vh - 110px);
+    font-family: "72", "72full", Arial, Helvetica, sans-serif !important;
+    overflow-x: hidden;
+}
+
+.row-container> :last-child {
+    margin-bottom: 30px;
+}
+
+.reports-card {
+    height: 11rem !important;
+    background-color: #333333 !important;
+    border-radius: 15px !important;
+    border: none !important;
+    cursor: pointer;
+
+    .card-title {
+        color: $gold !important;
+    }
+
+    .card-subtitle {
+        color: #BFBFBF !important;
+    }
+
+    .card-actions {
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .card-content {
+        color: $white;
+        font-size: 3rem;
+    }
+
+    .card-content-child {
+        color: $white;
+        padding-left: 10px;
+    }
+}
+
+.card-margin {
+    margin-top: 35px;
+}

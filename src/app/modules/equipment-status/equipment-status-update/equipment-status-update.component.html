@@ -1,0 +1,88 @@
+<mat-toolbar class="form-header">
+    Equipment: {{equipmentNo}} Update  <ng-container *ngIf="isBackDate"> Back Date Event </ng-container>
+</mat-toolbar>
+
+<div class="notification-create">
+    <form [formGroup]="equipmentStatusForm">
+
+        <div class="form-section">
+
+            <div class="row">
+                <div class="column">
+                    <ns-auto-complete-dropdown [form]="equipmentStatusForm" labelName="Status" [required]="true"
+                        [inputValues]="statusList" inputValueLabel="STATUSTXT" fieldFormControlName="status"
+                        (selectChange)="setEquipmentStatus($event)">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="column" *ngIf="equipmentStatusForm.controls['status'].value?.STATUS !== 'AVLB'">
+                    <ns-multi-select-dropdown
+                    [form]="equipmentStatusForm"
+                    labelName="Waiting Status"
+                    [multiple]="true"
+                    [inputValues]="statusSubOptions"
+                    inputValueLabel="STATUSTXT"
+                    fieldFormControlName="subStatus"
+                    [required]="!isStatusAvailable"
+                     >
+                  </ns-multi-select-dropdown>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="row">
+                
+                <div class="column">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" [form]="equipmentStatusForm"
+                        labelName="From Date" fieldFormControlName="begdtTime" [required]="true"
+                        [startDateTime]="minFromDate"
+                        [endDateTime]="maxFromDate"
+                        (dateTimeChange)="dateValidationBegdt($event)"
+                        >
+                    </ns-form-control>
+                </div>
+                <div class="column" *ngIf="equipmentStatusForm.controls['status'].value?.STATUS !== 'AVLB'">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" [form]="equipmentStatusForm"
+                        labelName="Expected Return Date" fieldFormControlName="exrdtTime"
+                        [startDateTime]="minReturnDate"
+                        [endDateTime]="maxReturnDate"
+                        (dateTimeChange)="dateValidationExrdt($event)" >
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section" *ngIf="equipmentStatusForm.controls['status'].value?.STATUS !== 'AVLB' && workOrderId">
+            <div class="row">
+                <div class="column" *ngIf="workOrder">
+                        Work Order : {{workOrderId}}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="row">
+                <div class="column " *ngIf="previousData && equipmentStatusForm.controls['status'].value?.STATUS !== 'AVLB'">
+                    Previous Reason 
+                    <span class="previousData-box">{{previousData}}</span>
+                </div>
+
+                <div class="column" *ngIf="equipmentStatusForm.controls['status'].value?.STATUS !== 'AVLB'">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" [form]="equipmentStatusForm"
+                        labelName="Reason" fieldFormControlName="reason" [rows]="12" placeholder="Provide Reason here"
+                        [textAreaResize]="false" [characterLimit]= "maxNumber" [displayCharacterLimit]="false" [required]="!isStatusAvailable">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="form-actions ns-ui-button-group">
+    <ns-button name="BACK TO LIST" [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE" (buttonClick)="cancel()">
+    </ns-button>
+    <ns-button name="UPDATE BACK DATE EVENT" *ngIf="isBackDate" [buttonStyle]="buttonStyle.ACCENT" (buttonClick)="saveEquipmentStatus()" [disabled]="equipmentStatusForm.invalid">
+    </ns-button>
+    <ns-button name="UPDATE EQUIPMENT STATUS" *ngIf="!isBackDate" [buttonStyle]="buttonStyle.ACCENT" (buttonClick)="saveEquipmentStatus()" [disabled]="equipmentStatusForm.invalid">
+    </ns-button>
+</div>

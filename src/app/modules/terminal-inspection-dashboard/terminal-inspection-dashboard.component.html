@@ -1,0 +1,56 @@
+<mat-toolbar class="app-toolbar" color="primary">
+    <mat-toolbar-row>
+        <div class="container-header">
+            <div class="box">
+                <div class="value">{{plantDetails?.Plant}}</div>
+                <div class="heading gold">{{plantDetails?.Name1}}</div>
+            </div>
+            <div class="box">
+                <div class="heading">Round1</div>
+                <div class="value">{{plantDetails.Round1}}</div>
+            </div>
+            <div class="box">
+                <div class="heading">Round 1 WO Count</div>
+                <div class="value">{{plantDetails.TotWo1}}</div>
+            </div>
+            <div class="box">
+                <div class="heading">Round 2</div>
+                <div class="value">{{plantDetails.Round2}}</div>
+            </div>
+            <div class="box">
+                <div class="heading">Round 2 WO Count</div>
+                <div class="value">{{plantDetails.TotWo2}}</div>
+            </div>
+            <div class="box">
+                <div class="heading">LY Round 1</div>
+                <div class="value">{{plantDetails.LYRound1}}</div>
+            </div>
+            <!-- <div class="box">
+                <div class="heading">LY Round 1 WO</div>
+                <div class="value">{{plantDetails.LYTotWo1}}</div>
+            </div> -->
+            <div class="box">
+                <div class="heading">LY Round 2</div>
+                <div class="value">{{plantDetails.LYRound2}}</div>
+            </div>
+            <!-- <div class="box">
+                <div class="heading">LY Round 2 WO</div>
+                <div class="value">{{plantDetails.LYTotWo2}}</div>
+            </div> -->
+        </div>
+    </mat-toolbar-row>
+</mat-toolbar>
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid 
+        [gridData]="gridData" 
+        key="equipmentListing" 
+        [columnDefinition]="columnDefs" 
+        fileName="Equipment List" 
+        headerName="Equipments"
+        [viewPortHeight]="viewPortHeight">
+    </app-common-data-grid>
+</div>
+ 
+
+
+

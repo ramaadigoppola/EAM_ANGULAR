@@ -1,0 +1,25 @@
+<!-- Created By: YXJ1R (Pallabi)
+Story: EFEINT2-1318
+passing the filter values -->
+<div class="row">
+  <app-filter-section 
+  [startDate]="date7DaysAgo" 
+  [endDate]="todaysDate"
+  [endMaxDate]="endMaxDate"
+  [startMaxDate]="startMaxDate"
+  [showEquipmentDropdown]="!isFromManagerCranReport"
+  [equipmentList]="equipmentList" 
+  [defaultEquipment]="defaultAllOption" 
+  (filterApplied)="onFilterApplied($event)">
+  </app-filter-section>
+</div>
+
+<div class="flex-fill overflow-hidden grid-spacing">
+  <app-common-data-grid 
+  [gridData]="gridData" 
+  [columnDefinition]="columnDefs"
+  [fileName]="gridHeaderName" 
+  [headerName]="gridHeaderName"      
+  [viewPortHeight]="viewPortHeight" >
+  </app-common-data-grid>
+</div>

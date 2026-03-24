@@ -1,0 +1,297 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpRnd1Rnd2"
+                },
+                "Plant": "I747",
+                "EQUNR": "11-2276",
+                "Name1": "AUSTELL",
+                "Equidescr": "11-2276-OVERHEAD CRANE",
+                "Round1": "21.0",
+                "Round2": "6.0",
+                "TotWo1": "26.0",
+                "TotWo2": "32.0",
+                "LYRound1": "0.0",
+                "LYRound2": "0.0",
+                "LYTotWo1": "0.0",
+                "LYTotWo2": "32.0",
+                "RepType": "",
+                "IWOEqpDetailSet": {
+                    "results": [
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2276",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2276-OVERHEAD CRANE",
+                            "AUFNR": "8002171",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-21",
+                            "OP_DESC": "testing",
+                            "Priority": "1",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        },
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2276",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2276-OVERHEAD CRANE",
+                            "AUFNR": "8002171",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-21",
+                            "OP_DESC": "testing Note",
+                            "Priority": "999",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        },
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2276",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2276-OVERHEAD CRANE",
+                            "AUFNR": "8002171",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-21",
+                            "OP_DESC": "testing",
+                            "Priority": "5",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        }
+                    ]
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpRnd1Rnd2"
+                },
+                "Plant": "I747",
+                "EQUNR": "11-2347",
+                "Name1": "AUSTELL",
+                "Equidescr": "11-2347-OVERHEAD CRANE",
+                "Round1": "5.0",
+                "Round2": "8.0",
+                "TotWo1": "28.0",
+                "TotWo2": "30.0",
+                "LYRound1": "0.0",
+                "LYRound2": "0.0",
+                "LYTotWo1": "0.0",
+                "LYTotWo2": "30.0",
+                "RepType": "",
+                "IWOEqpDetailSet": {
+                    "results": [
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2347",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2347-OVERHEAD CRANE",
+                            "AUFNR": "8002163",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-14",
+                            "OP_DESC": "inspaetor test data",
+                            "Priority": "5",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        },
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2347",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2347-OVERHEAD CRANE",
+                            "AUFNR": "8002163",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-14",
+                            "OP_DESC": "new op",
+                            "Priority": "1",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        }
+                    ]
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpRnd1Rnd2"
+                },
+                "Plant": "I747",
+                "EQUNR": "11-2431",
+                "Name1": "AUSTELL",
+                "Equidescr": "11-2431-OVERHEAD CRANE",
+                "Round1": "7.0",
+                "Round2": "0.0",
+                "TotWo1": "26.0",
+                "TotWo2": "0.0",
+                "LYRound1": "0.0",
+                "LYRound2": "0.0",
+                "LYTotWo1": "0.0",
+                "LYTotWo2": "0.0",
+                "RepType": "",
+                "IWOEqpDetailSet": {
+                    "results": [
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2431",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2431-OVERHEAD CRANE",
+                            "AUFNR": "8002156",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-12",
+                            "OP_DESC": "hdbbd",
+                            "Priority": "1",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        }
+                    ]
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpRnd1Rnd2"
+                },
+                "Plant": "I747",
+                "EQUNR": "11-2480",
+                "Name1": "AUSTELL",
+                "Equidescr": "11-2480-OVERHEAD CRANE",
+                "Round1": "9.0",
+                "Round2": "0.0",
+                "TotWo1": "29.0",
+                "TotWo2": "0.0",
+                "LYRound1": "0.0",
+                "LYRound2": "0.0",
+                "LYTotWo1": "0.0",
+                "LYTotWo2": "0.0",
+                "RepType": "",
+                "IWOEqpDetailSet": {
+                    "results": [
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2480",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2480-OVERHEAD CRANE",
+                            "AUFNR": "8002155",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-12",
+                            "OP_DESC": "test 1",
+                            "Priority": "1",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        },
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-2480",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-2480-OVERHEAD CRANE",
+                            "AUFNR": "8002155",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-12",
+                            "OP_DESC": "Test",
+                            "Priority": "5",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        }
+                    ]
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpRnd1Rnd2Set('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpRnd1Rnd2"
+                },
+                "Plant": "I747",
+                "EQUNR": "11-972R",
+                "Name1": "AUSTELL",
+                "Equidescr": "11-972R-OVERHEAD CRANE",
+                "Round1": "6.0",
+                "Round2": "0.0",
+                "TotWo1": "27.0",
+                "TotWo2": "0.0",
+                "LYRound1": "0.0",
+                "LYRound2": "0.0",
+                "LYTotWo1": "0.0",
+                "LYTotWo2": "0.0",
+                "RepType": "",
+                "IWOEqpDetailSet": {
+                    "results": [
+                        {
+                            "__metadata": {
+                                "id": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "uri": "https://vds2.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOEqpDetailSet('I747')",
+                                "type": "ZMPM_EFE_WORKORDER_SRV.IWOEqpDetail"
+                            },
+                            "Plant": "I747",
+                            "EQUNR": "11-972R",
+                            "Name1": "AUSTELL",
+                            "EQKTX": "11-972R-OVERHEAD CRANE",
+                            "AUFNR": "8002134",
+                            "OperationId": "",
+                            "ERDAT": "2024-06-12",
+                            "OP_DESC": "gfc",
+                            "Priority": "1",
+                            "Status": "OPEN",
+                            "CMP_DATE": "0000-00-00",
+                            "Completed": ""
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

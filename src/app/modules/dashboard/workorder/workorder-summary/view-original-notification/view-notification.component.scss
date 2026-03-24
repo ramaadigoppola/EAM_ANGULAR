@@ -1,0 +1,21 @@
+
+@import '../../../../../../assets/scss/colors';
+
+.mat-dialog-content {
+  height: auto;
+  overflow-y: auto !important;
+  margin: 18px;
+}
+.text-Formate{
+  width: 27px;
+  height: 23px;
+  border-radius: 6px;
+  text-align: center;
+  color: $white;
+  margin-right: 5px;
+}
+.close-button {
+  position: absolute;
+  right: 8px;
+  top: -5px;
+}

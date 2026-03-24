@@ -1,0 +1,81 @@
+<!-- <mat-card class="mat-elevation-z0" appearance="outlined"> -->
+<mat-toolbar class="table-toolbar" *ngIf="showToolbar">
+  <div class="matToolbar">
+    <mat-label style="font-family: sans-serif; font-size: 16px">
+      {{ headerName }} ({{ gridData.length }})
+    </mat-label>
+    <mat-radio-group aria-label="Select an option"
+        style="margin-left: 10px"
+        *ngIf="filterOpenComplete"
+        [(ngModel)]="selectedFilterOption"
+        (change)="onFilterOptionChange($event.value)">
+      <mat-radio-button value="1">Open/In Progress</mat-radio-button>
+      <mat-radio-button value="2">Complete</mat-radio-button>
+    </mat-radio-group>
+    <mat-checkbox 
+      *ngIf="showCheckbox" 
+      [checked]="isChecked" 
+      (change)="onCheckboxChange($event)"
+      style="margin-left: 10px">
+      {{ checkboxLabel }}
+    </mat-checkbox>
+    <button mat-raised-button 
+      style="margin-left: 10px"
+      class="ns-ui-button"
+      color="accent"
+      ngClass="ns-ui-button-accent"
+      *ngIf="showPMPlannerbtn"
+      (click)="addPMPlannerClick($event)">
+      <span class="icon-circle">
+          <span class="material-icons" style="vertical-align: middle;">add</span>
+      </span>
+      <span style="vertical-align: middle;">ADD MAINTENANCE PLANNER</span>
+    </button>
+  </div>
+
+  <div style="cursor: pointer">
+    <div class="search-container">
+      <input type="text"
+        class="search-input"
+        placeholder="Search"
+        (input)="onFilterTextBoxChanged($event)"/>
+
+      <button class="button mat-button search-icon"
+        md-raised-button color="primary">
+        <i class="fa fa-search"></i>
+      </button>
+    </div>
+   
+    <img src="../../../../assets/images/excel.jpg"
+      style="width: 24px; height: 24px"
+      (click)="onBtExport()"/>
+
+  </div>
+
+</mat-toolbar>
+
+<ag-grid-angular
+    #agGrid
+    class="ag-theme-material viewport-height"
+    [ngStyle]="getDynamicHeight()"
+    [rowData]="gridData"
+    [columnDefs]="columnDefinition"
+    [defaultColDef]="defaultColDef"
+    (gridReady)="onGridReady($event)"
+    (rowClicked)="onRowClick($event)"
+    [rowSelection]="rowSelection"
+    [gridOptions]="gridOptions"
+    [autoGroupColumnDef]="autoGroupColumnDef"
+    [headerHeight]="headerHeight"
+    [groupRowRendererParams]="groupRowRendererParams"
+    (selectionChanged)="onSelectionChanged($event)"
+    (firstDataRendered)="onFirstDataRendered($event)"
+    [animateRows]="true">
+</ag-grid-angular>
+
+<!-- </mat-card> -->
+
+<!-- [groupDisplayType]="'groupRows'" -->
+<!-- [suppressMenuHide]="true" -->
+<!-- [rowHeight]="40" -->
+<!-- [headerHeight]="48" -->

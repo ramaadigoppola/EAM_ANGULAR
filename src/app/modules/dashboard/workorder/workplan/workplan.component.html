@@ -1,0 +1,50 @@
+<div class="work-plan">
+    <div class="form-container form-container-header">
+        <span [ngClass]="['text-Formate', getPriorityDisplay(woSummaryData?.PriorityText)]">
+            <ion-label>
+                 {{ woSummaryData?.Priority ? displayPriority : '--' }}
+            </ion-label>
+        </span>
+        <span class="column headings">{{ woSummaryData?.EquiDescrip || '--' }}</span>
+        <span class="column sub-headings form-container-sub-header">Created By: {{ woSummaryData?.CreatedByName || '--' }}</span>
+    </div>
+    <div style="margin-top: 5px; margin-bottom: 5px;" *ngIf="woSummaryData?.SuperiorEquip">
+        <span style="margin-left: 30px;">{{woSummaryData?.SuperiorEquip}}</span>
+    </div>
+    <div class="form-container form-container-header">
+        <span class="column headings">{{ woSummaryData?.WoType || '--'}} ({{ woSummaryData?.OrderId || '--'}})</span>
+        <span class="column sub-headings form-container-sub-header">Created On:
+            {{commonUtils.getFormattedDate(woSummaryData?.CreatedDateTime) || '--'}}</span>
+    </div>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="table-toolbar">
+        <button mat-raised-button *ngIf="!isWOComplete"
+            class="ns-ui-button"
+            color="accent"
+            ngClass="ns-ui-button-accent"
+            (click)="operationsDialog()">
+            <span class="icon-circle">
+                <span class="material-icons" style="vertical-align: middle;">add</span>
+            </span>
+            <span style="vertical-align: middle;">ADD OPERATION</span>
+        </button>
+        <span style="font-weight: bold; margin-left: 25px;">Total Planned Hours: {{ plannedHours }} | Total Actual Hours: {{ actualHours }}</span>
+    </div>
+
+    <div class="data-grid">
+        <app-common-data-grid 
+            [gridData]="gridData" 
+            key="workPlanListing"
+            [columnDefinition]="columnDefs" 
+            fileName="Work Plan"
+            headerName="Work Plan"
+            [viewPortHeight]="viewPortHeight"
+            [showToolbar]="false"
+            [showCustomToolbar]="true"
+            [headerHeight]="0"
+            (rowClicked)="operationsDialog($event)">
+        </app-common-data-grid>
+    </div>
+
+</div>

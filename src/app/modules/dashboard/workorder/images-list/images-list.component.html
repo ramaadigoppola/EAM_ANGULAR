@@ -1,0 +1,22 @@
+<div class="mat-dialog-title">
+  {{ data.title }}
+  </div>
+  <mat-divider class="mat-dialog-divider"></mat-divider>
+    
+    <mat-dialog-content class="mat-dialog-content">
+      <p class="dialog-content-para">
+        <ol>
+          <li *ngFor="let image of data.content" class="image-item">
+                  <img 
+                      [src]="image ? createImageUrl(image.DocKey, image.FileName) : ''" 
+                      [alt]="createFileName(image.FileName)" 
+                      width="100" 
+                      height="100"
+                  />
+                  <span class="image-name">
+                      {{ image.name }}
+                  </span>
+          </li>
+      </ol>
+    </mat-dialog-content>
+    

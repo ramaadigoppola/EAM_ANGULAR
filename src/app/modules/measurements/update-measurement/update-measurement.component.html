@@ -1,0 +1,90 @@
+<mat-toolbar class="form-header">
+    Measurements
+</mat-toolbar>
+<div class="measurement-update ">
+    <form [formGroup]="measurementForm">
+        <div class="form-section">
+
+            <h6 class="form-section-header">CAPTURE CURRENT ENGINE HOURS</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="column">
+                    <!-- EQUIPMENT -->
+                    <ns-auto-complete-dropdown [form]="measurementForm"
+                        [inputValues]="equipmentList" inputValueLabel="EQKTX" 
+                        labelName="EQUIPMENT" fieldFormControlName="equipNumber"
+                        (selectChange)="onEquipmentChange($event)">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="column">
+                    <!-- MEASURING POINT -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="measurementForm"
+                        labelName="MEASURING POINT" fieldFormControlName="MeasPoint">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="row">
+                <div class="column">
+                    <!-- LAST READING -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="measurementForm"
+                        labelName="LAST READING" fieldFormControlName="LastReading" [disabled]="true">
+                    </ns-form-control>
+                </div>
+                <div class="column">
+                    <!-- CURRENT READING -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="measurementForm"
+                        labelName="CURRENT READING" fieldFormControlName="CurrReading" inputType="number"
+                        [min]="minValue"
+                        [max]="maxValue">
+                    </ns-form-control>
+                    <!-- Current reading should not be less than last reading and not exceed the last captured -->
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="row">
+                <div class="column">
+                    <!-- Last Captured LastCaptDateTime-->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATE" [form]="measurementForm"
+                        labelName=" Last Captured" fieldFormControlName="LastCaptDateTime" [disabled]="true">
+                    </ns-form-control>
+                </div>
+                <div class="column">
+                    <!-- LAST CAPTURED BY-->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="measurementForm"
+                        labelName="LAST CAPTURED BY" fieldFormControlName="LastCaptByName" [disabled]="true">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+        <div class="form-section" *ngIf="isRemovedTask()">
+            <div class="row">
+                <div class="column">
+                    <!-- Last Captured LastCaptDateTime-->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATE" [form]="measurementForm"
+                        labelName=" Last Captured" fieldFormControlName="LastCaptDateTime" [disabled]="true">
+                    </ns-form-control>
+                </div>
+                </div>
+            </div>
+    </form>
+</div>
+
+<div class="form-actions ns-ui-button-group">
+    <ns-button name="BACK TO LIST" 
+        [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE" 
+        (buttonClick)="backToMeasurementList()">
+    </ns-button>
+
+    <ns-button name="UPDATE MEASUREMENTS"
+        [buttonStyle]="buttonStyle.ACCENT"
+        (buttonClick)="confirmUpdate()"
+        [disabled]="measurementForm.invalid"
+        >
+    </ns-button>
+  </div>

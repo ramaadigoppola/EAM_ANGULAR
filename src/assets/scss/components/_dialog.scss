@@ -1,0 +1,28 @@
+@import '../../scss/colors';
+
+.mat-mdc-dialog-content {
+    overflow-y: hidden !important;
+}
+
+.mdc-dialog__container {
+    height: auto !important;
+}
+
+.mat-dialog-title {
+    font-size: 16px !important;
+    padding: 8px !important;
+    text-align: center;
+}
+
+.mat-dialog-divider {
+    border: 1px solid $gold !important;
+}
+
+.mat-dialog-form {
+    padding: 20px 25px;
+}
+
+.mat-dialog-actions {
+    background-color: #e5e5e5 !important;
+    padding: 8px 15px !important;
+}

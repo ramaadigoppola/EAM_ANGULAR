@@ -1,0 +1,218 @@
+<div class="wo-summary">
+
+  <div class="workorder-summary" *ngIf="formData">
+    <div class="form-container form-container-header">
+      <span [ngClass]="['text-Formate', getPriorityDisplay(formData?.PriorityText)]"
+      *ngIf="formData?.PriorityText">
+        <ion-label>
+          {{ formData?.Priority ? displayPriority : '--' }}
+        </ion-label>
+      </span>
+      <p class="column headings">{{ formData.EquiDescrip || '--' }}</p>
+      <p class=" sub-headings form-container-sub-header">
+        Created By: 
+        <span class="user-text">{{ formData.CreatedByName || '--' }}</span>
+      </p>
+    </div>
+
+    <div class="form-container form-container-header">
+      <p class="column headings">{{ formData.WoType || '--'}}({{ formData.OrderId || '--'}})</p>
+      <p class=" sub-headings form-container-sub-header">
+        Created On:
+        <span class="user-text">{{commonUtils.getFormattedDate(formData.CreatedDateTime) || '--'}}</span>
+      </p>
+    </div>
+
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings">Plant: 
+          <span class="user-text">{{formData.Maintplant || '--'}}-{{formData.PlantName || '--'}}</span>
+        </p>
+        <p class="sub-headings">
+          Equipment: 
+          <span class="user-text">{{ formData.SuperiorEquip.length > 0 ? formData.SuperiorEquip:formData.EquiDescrip }}</span>
+        </p>
+        <p *ngIf="formData.ActivityCode === '027'" class="sub-headings">
+          Round of Inspection:
+          <span class="user-text">{{getRoundofInspection(formData.RndOfInsp)}}</span>
+        </p>
+        <p *ngIf="formData.ActivityCode === '027'" class="sub-headings">
+          Total Score: 
+          <span class="user-text">{{ formData.TotScore || '--' }}</span>
+        </p>
+        <p *ngIf="formData.ActivityCode !== '027'" class="sub-headings">
+          Sub-Equipment: 
+          <span class="user-text">{{ formData.SuperiorEquip.length>0?formData.EquiDescrip: '--' }}</span>
+        </p>
+        <!-- <p class="sub-headings">Round of Inspection: {{ formData.RndOfInsp || '--' }}</p> -->
+      </div>
+      <div class="column">
+        <p class="sub-headings">
+          Description: 
+          <span class="user-text">
+            {{ formData.ShortText || '--' }}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <p class="headings">ADDITIONAL INFORMATION</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column" *ngIf="formData.ActivityCode !== '027'">
+        <p class="sub-headings">
+          Request Type: 
+          <span class="user-text">
+            {{formData.Request_Type || '--'}}
+          </span>
+        </p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">
+          Reported By: 
+          <span class="user-text">
+            {{formData.ReportedByName || '--'}}
+          </span>
+        </p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">
+          WO Status:
+          <span class="user-text">
+            {{formData.WOStatusTxt || '--'}}
+          </span>
+        </p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">
+          Equipment Hours:
+          <span class="user-text">
+            {{formData.EqpReading || '--'}}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <p class="headings">TIME</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column" *ngIf="formData.WoType !== 'Preventive'">
+        <p class="sub-headings">
+          Date Issue Detected: 
+          <span class="user-text">
+            {{commonUtils.getFormattedDate(formData.NotifDateTime) || '--'}}
+          </span>
+        </p>
+      </div>
+      <div class="column" *ngIf="formData.ActivityCode !== '027'">
+        <p class="sub-headings">
+          Time Equip. Went Down: 
+          <span class="user-text">
+            {{commonUtils.getFormattedDate(formData.Eqp_Dwn_Date_time) || '--'}}
+          </span>
+        </p>
+      </div>
+      <div class="column" *ngIf="formData.ActivityCode !== '027'">
+        <p class="sub-headings">
+          Est. Return to Service:
+          <span class="user-text">
+            {{commonUtils.getFormattedDate(formData.Est_Return_Service_Date_Time) || '--'}}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <p class="headings">REQUEST DETAILS</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="form-container">
+      <div class="column">
+        <p class="sub-headings" *ngIf="formData?.ActivityCode != '028'">
+          Work Center:
+          <span class="user-text">
+            MECHANIC
+          </span>
+        </p>
+        <p class="sub-headings" *ngIf="formData?.ActivityCode == '028'">
+          Work Center:
+          <span class="user-text">
+            FACILITY
+          </span>
+        </p>
+        <p class="sub-headings">
+          Basic Start Date:
+          <span class="user-text">
+            {{startDate | date: 'MM/dd/yyyy'}}
+          </span>
+        </p>
+      </div>
+
+      <div class="column">
+        <p **ngIf="formData.ActivityCode !== '027'" class="sub-headings">
+          Priority:
+          <span class="user-text">
+            {{(formData?.PriorityText.split("-")[1]) || '--'}}
+          </span>
+        </p>
+        <p class="sub-headings">
+          Basic End Date: 
+          <span class="user-text">
+            {{finishDate | date: 'MM/dd/yyyy'}}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <p *ngIf="formData.ActivityCode !== '027'" class="headings">WHAT HAPPENED</p>
+    <mat-divider *ngIf="formData.ActivityCode !== '027'" class="divider"></mat-divider>
+
+    <div class="form-container" *ngIf="formData.ActivityCode !== '027'">
+      <div class="column">
+        <p class="sub-headings">Issue: 
+          <span class="user-text">{{(formData.Issue_Text || '--')}}</span>
+        </p>
+        <p class="sub-headings">Cause: 
+          <span class="user-text">{{(formData.Cause_Categtext) || '--'}}</span>
+        </p>
+        <p class="sub-headings">Activity: 
+          <span class="user-text">{{(formData.Actvity_Categtext) || '--'}}</span>
+        </p>
+      </div>
+      <div class="column">
+        <p class="sub-headings">Category: 
+          <span class="user-text">{{(formData.Item_Categ_Text) || '--'}}</span>
+        </p>
+        <p class="sub-headings">FAILED COMPONENT: 
+          <span class="user-text">{{(formData.Part_Text) || '--'}}</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="headings">ADDITIONAL DETAILS</p>
+    <mat-divider class="divider"></mat-divider>
+
+    <div *ngFor="let line of additionalDetails" class="user-text">
+      <p *ngIf="line.trim() !== ''" style="margin: 0;">{{ line.trim() }}</p>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <ns-button name="VIEW ORIGINAL NOTIFICATION" [buttonStyle]="buttonStyle.GHOST_ACCENT"
+      (buttonClick)="viewOriginalNotification()">
+    </ns-button>
+    <ns-button name="COMPLETE WORK ORDER" [buttonStyle]="buttonStyle.GHOST_SUCCESS" (buttonClick)="confirmCompleteWO()"
+      [disabled]="disableCompleteWorkOrder" *ngIf="!isWOComplete && loginUser !== 'I'">
+    </ns-button>
+    <ns-button name="SUBMIT WORK ORDER" [buttonStyle]="buttonStyle.GHOST_SUCCESS" (buttonClick)="confirmSubmitWO()"
+      *ngIf="loginUser === 'I'">
+    </ns-button>
+    <ns-button name="EDIT WORK ORDER" [buttonStyle]="buttonStyle.ACCENT" (buttonClick)="editWorkOrder()"
+      *ngIf="!isWOComplete" class="padding-class">
+    </ns-button>
+  </div>
+
+</div>

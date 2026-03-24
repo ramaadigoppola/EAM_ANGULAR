@@ -1,0 +1,55 @@
+<main>
+  <div class="d-flex flex-column flex-shrink-0 w-100">
+    <a class="d-flex align-items-center mb-3 mt-3 text-decoration-none">
+      <img alt="" src="../../../../assets/icons/plant.png" class="plant-icon">
+      <span class="plant-name">
+        <a (click)="openPlantPopup()">{{plantName}}</a>
+      </span>
+    </a>
+    <ul class="nav nav-pills flex-column mb-auto">
+      @for (item of navbarList; track $index) {
+        <li class="nav-item" routerLinkActive="activeLI">
+          <a class="nav-link" [routerLink]="['/' + item.link]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <ng-container *ngIf="item.name === 'Dashboard' || item.name === 'Reports'; else defaultIcon">
+              <img  alt="" *ngIf="isActive('/dashboard') || isActive('/managerdashboard/reports')" 
+                class="icon" src="../../../../assets/icons/grid_icon_gold.svg">
+              <img alt="" *ngIf="!(isActive('/dashboard') || isActive('/managerdashboard/reports'))" 
+                class="icon" src="../../../../assets/icons/grid_icon_dark.svg">
+            </ng-container>
+            <ng-template #defaultIcon>
+              <i class="fa-solid fa-circle icon"></i>
+            </ng-template>
+            {{item.name}}
+          </a>
+          <ul *ngIf="isAnyChildActive(item.childLinks)" class="nav nav-pills flex-column mb-auto">
+            <ng-container *ngFor="let childItem of item.childLinks">
+              <li class="nav-item" 
+                routerLinkActive="activeLI" 
+                *ngIf="childItem.name !== 'Work Order '">
+                <a class="nav-link childLink" 
+                  [routerLink]="['/' + childItem.link]" 
+                  routerLinkActive="active" 
+                  [routerLinkActiveOptions]="{ exact: true }">
+                  <i class="fa-solid fa-square icon"></i>
+                  {{childItem.name}}
+                </a>
+              </li>
+          
+              <li class="nav-item" 
+                routerLinkActive="activeLI" 
+                *ngIf="childItem.name === 'Work Order ' && workorderNo">
+                <a class="nav-link childLink" 
+                  [routerLink]="['/' + childItem.link]" 
+                  routerLinkActive="active" 
+                  [routerLinkActiveOptions]="{ exact: true }">
+                  <i class="fa-solid fa-square icon"></i>
+                  {{childItem.name}} ({{workorderNo}})
+                </a>
+              </li>
+            </ng-container>
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</main>

@@ -1,0 +1,112 @@
+<!-- 08/28/2024 KTN8W  vijay  EFEINT2-1393:Terminal Dashboard (Right Panel)  -->
+<!-- 08/30/2024 LEBAT  Rama   EFEINT2-1396:Terminal Dashboard-Integration  -->
+<mat-tab-group animationDuration="0ms" [selectedIndex]="tabIndex" (selectedTabChange)="tabClick($event)">
+  <mat-tab label="EQUIPMENT MAINTENANCE DASHBOARD" *ngIf="loginUser !== UserRole.InspectorShort">
+    <div class="tiles-container">
+      <div class="row row-container">
+        <div class="col-md-6 card-margin" *ngFor="let card of dashboardCards">
+          <mat-card class="dashboard-card" matRipple [matRippleDisabled]="card.actions" (click)="onCardClick(card)">
+            <mat-card-header>
+              <mat-card-title class="card-title">{{card.title | uppercase}}</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">{{card.subTitle}}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content *ngIf="card.count || card.countLabel || card.footerInfo">
+              <span class="card-content">{{card.count}}</span>
+              <span class="card-content-child">{{card.countLabel}}</span>
+              <div class="card-subtitle">
+                {{card.footerInfo}}
+              </div>
+            </mat-card-content>
+            <mat-card-actions class="card-actions" *ngIf="card.actions">
+              <div class="ns-ui-button-group">
+                @for (item of card.actions; track $index) {
+                <!-- <button mat-button class="ns-ui-button ns-ui-button-accent btn-custom">{{item.name}}</button> -->
+                <ns-button [name]="item.name" [buttonStyle]="buttonStyle.ACCENT" [customBtnDashboard]="true"
+                  (buttonClick)="onActionButtonClick(item)">
+                </ns-button>
+                }
+              </div>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+  <mat-tab label="PREVENTIVE MAINTENANCE DASHBOARD" *ngIf="loginUser !== UserRole.InspectorShort ">
+    <div class="tiles-container">
+      <div class="row row-container">
+        <div class="col-md-6 card-margin" *ngFor="let card of pmDashboardCards">
+          <mat-card class="dashboard-card" matRipple [matRippleDisabled]="card.actions" (click)="onCardClick(card)">
+            <mat-card-header>
+              <mat-card-title class="card-title">{{card.title | uppercase}}</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">{{card.subTitle}}</mat-card-subtitle>
+            </mat-card-header>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+  <mat-tab label="FACILITIES DASHBOARD" *ngIf="loginUser === UserRole.ManagerShort || loginUser === UserRole.AdminShort">
+    <div class="tiles-container">
+      <div class="row row-container">
+        <div class="col-md-6 card-margin" *ngFor="let card of facilitiesDashboardCards">
+          <mat-card class="dashboard-card" matRipple [matRippleDisabled]="card.actions" (click)="onCardClick(card)">
+            <mat-card-header>
+              <mat-card-title class="card-title">{{card.title | uppercase}}</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">{{card.subTitle}}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content *ngIf="card.count || card.countLabel || card.footerInfo">
+              <span class="card-content">{{card.count}}</span>
+              <span class="card-content-child">{{card.countLabel}}</span>
+              <div class="card-subtitle">
+                {{card.footerInfo}}
+              </div>
+            </mat-card-content>
+            <mat-card-actions class="card-actions" *ngIf="card.actions">
+              <div class="ns-ui-button-group">
+                @for (item of card.actions; track $index) {
+                <!-- <button mat-button class="ns-ui-button ns-ui-button-accent btn-custom">{{item.name}}</button> -->
+                <ns-button [name]="item.name" [buttonStyle]="buttonStyle.ACCENT" [customBtnDashboard]="true"
+                  (buttonClick)="onActionButtonClick(item)">
+                </ns-button>
+                }
+              </div>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+  <mat-tab label="INSPECTION DASHBOARD" *ngIf="loginUser === UserRole.InspectorShort">
+    <div class="tiles-container">
+      <div class="row row-container">
+        <div class="col-md-6 card-margin" *ngFor="let card of inspectioncards">
+          <mat-card class="dashboard-card" matRipple [matRippleDisabled]="card.actions" (click)="onCardClick(card)">
+            <mat-card-header>
+              <mat-card-title class="card-title">{{card.title | uppercase}}</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">{{card.subTitle}}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content *ngIf="card.count || card.countLabel">
+              <span class="card-content">{{card.count}}</span>
+              <span class="card-content-child">{{card.countLabel}}</span>
+              <div class="card-subtitle">
+                {{card.footerInfo}}
+              </div>
+            </mat-card-content>
+            <mat-card-actions class="card-actions" *ngIf="card.actions">
+              <div class="ns-ui-button-group">
+                @for (item of card.actions; track $index) {
+                <!-- <button mat-button class="ns-ui-button ns-ui-button-accent btn-custom">{{item.name}}</button> -->
+                <ns-button [name]="item.name" [buttonStyle]="buttonStyle.ACCENT" [customBtnDashboard]="true"
+                  (buttonClick)="onActionButtonClick(item)">
+                </ns-button>
+                }
+              </div>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+</mat-tab-group>
+<app-footer></app-footer>

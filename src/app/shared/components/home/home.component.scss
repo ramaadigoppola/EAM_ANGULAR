@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+@import "../../../../assets/scss/colors";
+
+.home-container {
+    // background-image: url('../../../../assets/images/Norfolk1.jpeg'); 
+    // background-size: cover; /* Adjust as needed */
+    // background-position: center; /* Adjust as needed */
+    // height: calc(100vh - 55px);
+    position: relative;
+    text-align: center;
+}
+
+.background-image {
+    width: 100%;
+    opacity: 0.5;
+    height: calc(100vh - 55px);
+    background-size: cover; 
+    background-position: center;
+    pointer-events: none;
+}
+
+.cards-container {
+    display: flex;
+    position: absolute;
+    text-align: justify;
+    top: 0%; 
+}
+
+.home-card {
+    height: 185px;
+    width: 185px;
+    cursor: pointer;
+    &:hover {
+        @include mat.elevation(8);
+    }
+}

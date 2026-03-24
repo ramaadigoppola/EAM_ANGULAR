@@ -1,0 +1,186 @@
+@import '~@fortawesome/fontawesome-free/css/all.min.css';
+@import "colors";
+
+// @import "~@ag-grid-community/styles/ag-grid.scss"; // Base AG Grid styles
+// @import "~@ag-grid-community/styles/ag-theme-material/sass/ag-theme-material-mixin.scss"; // Material theme mixin
+
+@import "@ag-grid-community/core/dist/styles/ag-grid.scss";
+@import "@ag-grid-community/core/dist/styles/ag-theme-material/sass/ag-theme-material-mixin";
+
+.ag-theme-material {
+  @include ag-theme-material((material-primary-color: $gold,
+      //odd-row-background-color: $super-light,
+      row-hover-color: $light-gold,
+      //selected-row-background-color: $light-gold,
+      material-accent-color: $gold,
+      font-family: ("Lato-Regular", sans-serif),
+      font-size: 14px,
+    ));
+
+  & .center-align {
+
+    .ag-header-group-cell-label,
+    .ag-header-cell-label {
+      justify-content: center;
+    }
+  }
+
+  & .right-align {
+
+    .ag-header-group-cell-label,
+    .ag-header-cell-label {
+      justify-content: flex-end;
+      margin-right: 6px;
+    }
+  }
+
+  & .break-text {
+    .ag-header-cell-text {
+      white-space: pre-wrap;
+      text-align: center;
+    }
+  }
+
+  & .ag {
+    &-cell {
+      display: flex;
+      align-items: center;
+      padding-left: 18px;
+      padding-right: 18px;
+
+      //Showing dots if text overflows
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+    }
+
+    &-header-cell {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    &-header-row {
+      //color: $black;
+      //background-color: #e7e7e2;
+      font-size: 12px;
+      height: 46px !important;
+    }
+
+    &-row {
+      height: 40px; //Row Height AG-Grid
+      font-size: 13px;
+    }
+
+    // &-icon-menu {
+    //   font-family: "Font Awesome 5 Free", serif;
+    //   font-weight: bold;
+    // }
+
+    &-icon {
+      //color: $gold;
+      //font-size: 11px;
+      // font-weight: bold;
+    }
+
+    &-row-group {
+      font-weight: bold;
+      //height: 35px !important;
+    }
+
+    &-group-contracted {
+      margin-right: 8px !important;
+    }
+
+    &-group-expanded {
+      margin-right: 8px !important;
+    }
+
+    &-custom-sort-asc {
+      background-image: url('../icons/sort-asc-icon.svg');
+      color: red;
+    }
+
+    &-custom-sort-asc {
+      background-image: url('../icons/sort-desc-icon.svg');
+      color: red;
+    }
+
+    // center cell content
+    &-center-aligned-cell {
+      justify-content: center;
+      text-align: center;
+    }
+
+    &-center-aligned-header {
+      .ag-header-cell-label {
+        justify-content: center;
+      }
+    }
+
+    // &-icon-menu::before {
+    //   content: url(../../assets/images/filter.svg);
+    //   font-weight: 600;
+    // }
+  }
+}
+
+.ag-theme-material .ag-icon-menu:before,
+.ag-theme-material .ag-icon-asc:before,
+.ag-theme-material .ag-icon-desc:before,
+.ag-theme-material .ag-icon-filter:before {
+  color: $gold;
+}
+
+.ag-full-width-row .ag-cell-wrapper.ag-row-group {
+  padding-left: 18px !important;
+}
+
+.grid-spacing {
+  margin: 0px 10px;
+  margin-top: 20px !important;
+}
+
+//work-order-list ----------------------------
+.priority {
+  color: white !important;
+  padding: 0px 9px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  width: 78px;
+  justify-content: center;
+
+}
+
+.high-priority {
+  background: #ff9900; /* Orange color for High Priority */
+
+}
+
+.medium-priority {
+  background: #0F4749 !important; /* Teal color for Medium Priority */
+}
+
+.very-high-priority {
+  background: #c81515; /* Red color for very High Priority */
+
+}
+.low-priority {
+  background: #4F772C; /* green color for low Priority */
+
+}
+
+.icon-cell{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+}
+
+.exclamation-row{
+  background: #b8e6ff !important;
+}

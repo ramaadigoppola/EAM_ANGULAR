@@ -1,0 +1,55 @@
+<div class="ns-input-container">
+    <mat-label class="form-field-label">
+        {{labelName}}
+        <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+    <mat-form-field appearance="outline" 
+                    color="accent"
+                    class="ns-ui-select-dropdown"
+                    [formGroup]="form"
+                    [floatLabel]="'always'"
+                    [ngClass]="{'empty-select': !form.controls[fieldFormControlName].value && !disabled}">
+
+        <mat-select #matSel 
+                    [id]="selectId || fieldFormControlName"
+                    [formControlName]="fieldFormControlName"
+                    (selectionChange)="onSelectionChange($event)"
+                    [required]="required"
+                    [multiple]="multiple"
+                    [disableRipple]="true"
+                    [matTooltip]="toolTip ? toolTip : ''">
+        
+            <!-- Add the mat-select-trigger here -->
+            <mat-select-trigger>
+                <!-- For single selection -->
+                <ng-container *ngIf="!multiple">
+                    {{ getDisplayValue(form.controls[fieldFormControlName].value) }}
+                </ng-container>
+                
+                <!-- For multiple selection -->
+                <ng-container *ngIf="multiple">
+                    <div class="selected-options">
+                        {{ getMultipleDisplayValue(form.controls[fieldFormControlName].value) }}
+                    </div>
+                </ng-container>
+            </mat-select-trigger>
+
+            <div class="option-container">
+                <mat-option *ngFor="let option of inputValues" [value]="option">
+                    {{ inputValueLabel? option[inputValueLabel]: option }}
+                </mat-option>
+            </div>
+
+        </mat-select>
+
+        <mat-error *ngIf="form.controls[fieldFormControlName]?.errors?.['required']">
+            <mat-icon>error</mat-icon>
+            {{labelName}} is required
+        </mat-error>
+        <mat-error *ngIf="form.controls[fieldFormControlName]?.errors?.['customerror']">
+            <mat-icon>error</mat-icon>
+            {{fieldCustomErrorMessage}}
+        </mat-error>
+
+    </mat-form-field>
+</div>

@@ -1,0 +1,23 @@
+<div style="background-color: #F4BA05; padding: 8px; margin-bottom: 0px; text-align: center;">
+  <span style="color: #00253b; text-align: center; font-size: 14px; font-weight: bold;">CHOOSE PLANT LOCATION</span>
+</div>
+<mat-dialog-content style="max-height: 85vh; overflow-y: auto;">
+  <app-common-data-grid 
+      [gridData]="gridData" 
+      key="plantLocationListing"
+      [columnDefinition]="columnDefs" 
+      fileName="Plant Locations"
+      headerName="Plant Locations"
+      [viewPortHeight]="viewPortHeight"
+      [showToolbar]="false"
+      [headerHeight]="0"
+      [autoSizeEnabled]="false"
+      (gridReady)="onGridReady($event)">
+  </app-common-data-grid>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <ns-button name="OK"
+    [buttonStyle]="buttonStyle.ACCENT"
+    (buttonClick)="onOkayClick()">
+  </ns-button>
+</mat-dialog-actions>

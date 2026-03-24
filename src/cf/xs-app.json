@@ -1,0 +1,36 @@
+{
+    "welcomeFile" : "index.html",
+    "authenticationMethod": "route",
+     "routes": [
+      {
+        "source": "^/user-details(.*)",
+        "target": "$1",
+        "service": "sap-approuter-userapi"
+      },
+      {
+        "source": "^/sap/opu/(.*)$",
+        "destination": "EAM_EFE_901",
+        "authenticationType" : "xsuaa",
+        "csrfProtection": false
+      },
+      {
+        "source": "^/index.html$",
+        "localDir": "./",
+        "authenticationType": "xsuaa",
+        "cacheControl": "no-cache"
+      },
+       {
+      "source": "^/logout.html$",
+      "localDir": "./assets/cf-logout/",
+      "authenticationType": "none"
+    },
+      {
+        "source": "/*",
+        "localDir": "./"
+      }
+    ],
+"logout": {
+    "logoutEndpoint": "/logout",
+    "logoutPage": "logout.html"
+  }
+  }

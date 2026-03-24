@@ -1,0 +1,42 @@
+<div id="jsonContainer">
+  <div class="h-100 m-0 attachmentTitle">
+    Attachments ({{files.length}})
+  </div>
+  <div class="mat-dialog-divider"></div>
+  <div class="h-100 m-0">
+      <div class="d-flex align-items-baseline justify-content-center upload-container-top">
+        <span (click)="fileInput.click()" aria-hidden="true" class="upload-container main" appDragDrop>
+          <input hidden multiple type="file" #fileInput id="fileInput" (change)="prepareFilesList($event.target)">
+          <div>
+            <img alt="" class="center" src="../../../../assets/images/upload.svg" style="height: 30px; width: 34px;">
+            <p>Drag & drop files or <span (click)="fileInput.click()">Browse</span></p>
+            <div class="fie-drop-options">
+              <mat-icon matPrefix>error</mat-icon>
+              <p style="font-size: 14px !important;">File Formats {{ allowableFileTypes.join(', ') }}</p>
+            </div>
+          </div>
+        </span>
+      </div> 
+      <mat-error class="file-drop-error-msg" *ngIf="validationMessage">
+        {{validationMessage}}
+      </mat-error>
+  </div>
+  <div class="files-list">
+    <mat-card class="file-card" appearance="outlined" *ngFor="let file of files; let i = index">
+      <div class="file-content">
+        <div class="file-info">
+          <mat-icon class="file-icon">description</mat-icon>
+          <div class="file-details">
+            <span class="file-name">{{ file?.name }}</span> 
+           </div>
+        </div>
+        <div class="file-actions">
+          <button mat-icon-button color="warn" aria-label="Delete"
+          (click)="deleteFile(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </div>  
+</div>

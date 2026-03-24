@@ -1,0 +1,129 @@
+@import '../../../../assets/scss/colors';
+
+#jsonContainer {
+
+  margin: 10px 20px;
+
+  .attachmentTitle {
+    font-size: 16px;
+    margin-bottom: 5px !important;
+  }
+
+  .upload-container-top {
+    margin-top: 30px;
+    height: -webkit-fill-available;
+  }
+
+  .upload-container {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: center;
+    padding: 50px 210px;
+    border: 1.5px dashed $gold;
+    background: #F8F8F7;
+
+    &.main {
+      cursor: pointer;
+
+      &:active,
+      &:hover {
+        border: 1.5px solid $gold;
+        background: #e5e5e5;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0px;
+      text-align: center;
+      color: #575755;
+    }
+
+    .center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 16px;
+    }
+
+  }
+
+}
+
+.fie-drop-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+  p {
+    margin-bottom: 0;
+  }
+  .mat-icon {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    margin-top: -1px;
+    margin-right: -3px;
+  }
+}
+
+.file-drop-error-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.file-card {
+  width: 620px;
+  padding: 0px 7px;
+  margin-top: 10px;
+}
+
+.file-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  cursor: pointer !important;
+}
+
+.file-icon {
+  font-size: 40px;
+  margin-right: 8px;
+  color: #757575;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-name {
+  font-weight: 500;
+}
+
+.file-size {
+  font-size: 0.9em;
+  color: #888;
+}
+
+.file-actions {
+  display: flex;
+  gap: 8px; /* Space between the icons */
+}

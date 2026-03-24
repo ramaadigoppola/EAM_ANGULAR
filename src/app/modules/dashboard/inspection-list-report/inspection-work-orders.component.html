@@ -1,0 +1,18 @@
+<app-filter-section 
+    [startDate]="date7DaysAgo" 
+    [endDate]="todaysDate" 
+    [endMaxDate]="endMaxDate"
+    [startMaxDate]="startMaxDate" 
+    (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid 
+        [gridData]="gridData" 
+        [columnDefinition]="columnDefs"
+        [fileName]="gridHeaderName" 
+        [headerName]="gridHeaderName" 
+        [viewPortHeight]="viewPortHeight"
+        [filterOpenComplete]="true" 
+        (filterOptionChanged)="onFilterOptionChange($event)">
+    </app-common-data-grid>
+</div>

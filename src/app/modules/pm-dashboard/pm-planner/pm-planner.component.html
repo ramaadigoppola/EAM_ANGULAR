@@ -1,0 +1,96 @@
+<mat-toolbar class="pm-planner-header d-flex justify-content-between">
+  <div class="left-section">
+    <mat-label>
+      Preventive Maintenance Planner
+    </mat-label>
+  </div>
+  <div class="center-section">
+    
+  </div>
+  <div class="right-section text-end ns-input-container" *ngIf="view === CalendarView.Month"
+    style="margin-right: 10px;">
+    <mat-form-field appearance="outline"
+        color="accent"
+        floatLabel="always"
+        class="pm-planner-form-field">
+      <input matInput 
+             [matDatepicker]="dp" 
+             [formControl]="currentDate" 
+             [readonly]="true"
+             style="color: white;">
+      <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+      <mat-datepicker #dp
+                      startView="multi-year"
+                      (monthSelected)="setMonthAndYear($event, dp)"
+                      panelClass="example-month-picker">
+      </mat-datepicker>
+    </mat-form-field>
+  </div>
+</mat-toolbar>
+
+<div class="pm-planner-filters d-flex justify-content-between">
+  <div class="left-section">
+    <div class="btn-group">
+      <div class="btn btn-primary" 
+          mwlCalendarPreviousView
+          [view]="view"
+          [(viewDate)]="viewDate"
+          (viewDateChange)="onDateChange(actionTypes.isPrevious)"
+          [class.active]="previousNextToday === actionTypes.isPrevious">
+          Previous {{view === CalendarView.Month ? 'Month' : 'Week'}}
+      </div>
+      <div class="btn btn-primary" 
+          mwlCalendarToday
+          [(viewDate)]="viewDate"
+          (viewDateChange)="onDateChange(actionTypes.isToday)"
+          [class.active]="previousNextToday === actionTypes.isToday">
+          {{view === CalendarView.Month ? 'Current Month' : 'Current Week'}}
+      </div>
+      <div class="btn btn-primary"
+          mwlCalendarNextView
+          [view]="view"
+          [(viewDate)]="viewDate"
+          (viewDateChange)="onDateChange(actionTypes.isNext)"
+          [class.active]="previousNextToday === actionTypes.isNext">
+          Next {{view === CalendarView.Month ? 'Month' : 'Week'}}
+      </div>
+    </div>
+  </div>
+  <div class="center-section ns-input-container" style="margin-top: 5px;">
+    <mat-label style="margin-left: 10px">
+      {{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}
+    </mat-label>
+  </div>
+  <div class="right-section text-end">
+    <div class="btn-group">
+      <div class="btn btn-primary" 
+          (click)="setView(CalendarView.Month)" 
+          [class.active]="view === CalendarView.Month">
+          Month View
+      </div>
+      <div class="btn btn-primary" 
+          (click)="setView(CalendarView.Week)" 
+          [class.active]="view === CalendarView.Week">
+          Weekly View
+      </div>
+    </div>
+  </div>
+</div>
+
+<div [ngSwitch]="view" class="calendar-container">
+  <mwl-calendar-month-view
+    *ngSwitchCase="CalendarView.Month"
+    [viewDate]="viewDate"
+    [events]="events"
+    [activeDayIsOpen]="activeDayIsOpen"
+    (dayClicked)="dayClicked($event.day)"
+    class="mwl-calendar-month-view">
+  </mwl-calendar-month-view>
+
+  <mwl-calendar-week-view
+    *ngSwitchCase="CalendarView.Week"
+    [viewDate]="viewDate"
+    [events]="events"
+    class="mwl-calendar-week-view">
+  </mwl-calendar-week-view>
+</div>

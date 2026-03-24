@@ -1,0 +1,222 @@
+<form [formGroup]="form" class="ns-input-container">
+  <!-- Textarea control start here -->
+  <div *ngIf="typeOfControl === CONTROL_TYPE.TEXT_AREA">
+    <mat-label class="form-field-label">
+      {{ labelName }}
+      <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+
+    <mat-form-field class="ns-ui-form-field" color="accent" floatLabel="always">
+      <textarea matInput
+          [rows]="rows"
+          [ngClass]="{ 'text-area-no-resize': !textAreaResize }"
+          [id]="fieldFormControlName"
+          [formControlName]="fieldFormControlName"
+          [placeholder]="placeholder"
+          [maxlength]="characterLimit"
+          [required]="required"
+          (keydown)="onKeyDown($event)">
+      </textarea>
+
+      <mat-hint *ngIf="displayCharacterLimit">
+        {{ characterLimit - form.get(fieldFormControlName)?.value?.length }}
+        characters remaining
+      </mat-hint>
+
+      <mat-error align="start"
+        *ngIf="form?.get(fieldFormControlName)?.errors?.['required'] &&
+                    form?.get(fieldFormControlName)?.touched">
+          <mat-icon>error</mat-icon>
+          {{ labelName }} is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+  <!-- Textarea control end here -->
+
+  <!-------------------------------------------------------------------->
+  <!-- Input control start here  -->
+  <div *ngIf="typeOfControl === CONTROL_TYPE.TEXT_INPUT">
+    <mat-label class="form-field-label">
+      {{ labelName }}
+      <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+    <mat-form-field class="ns-ui-form-field"
+        appearance="outline"
+        color="accent"
+        floatLabel="always"
+        [ngClass]="{'empty-select': !form.controls[fieldFormControlName].value && !disabled}">
+
+      <input matInput
+          #inputControl
+          [id]="fieldFormControlName"
+          [type]="inputType"
+          [step]="step"
+          [formControlName]="fieldFormControlName"
+          [maxlength]="maxlength"
+          [minlength]="minlength"
+          [min]="min"
+          [max]="max"
+          [readOnly]="isReadOnly"
+          [decimals]="decimalsDigits"
+          [required]="required"
+          (change)="onChangeEvent($event)"
+          (keydown)="onKeyDown($event)"
+          [placeholder]="placeholder"
+          (input)="onInputChange($event)"
+          [errorStateMatcher]="errorStateMatcher"/>
+
+      <mat-hint *ngIf="displayInputHint" style="font-size: 11px; font-style: italic;">
+        {{ inputHintMessage }}
+      </mat-hint>
+
+          <!-- Required error -->
+      <mat-error align="start"
+        *ngIf="form?.get(fieldFormControlName)?.errors?.['required'] && 
+              form?.get(fieldFormControlName)?.touched">
+        <mat-icon>error</mat-icon>
+        {{ labelName }} is required
+      </mat-error>
+
+      <!-- Min error -->
+      <mat-error align="start"
+          *ngIf="form?.get(fieldFormControlName)?.errors?.['min'] && form?.get(fieldFormControlName)?.touched">
+        <mat-icon>error</mat-icon>
+        {{ minErrormessage || labelName + ' should be at least ' +  min }}
+      </mat-error>
+
+      <!-- Max error -->
+      <mat-error 
+      *ngIf="form?.get(fieldFormControlName)?.errors?.['max'] && form?.get(fieldFormControlName)?.touched">
+        <mat-icon>error</mat-icon>
+        {{ maxErrormessage || labelName + ' should not exceed ' + max }} 
+      </mat-error>
+
+    </mat-form-field>
+
+  </div>
+  <!-- Input control end here  -->
+
+  <!-------------------------------------------------------------------->
+  <!-- Date control start here -->
+  <div *ngIf="typeOfControl === CONTROL_TYPE.DATE">
+    <mat-label class="form-field-label">
+      {{ labelName }}
+      <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+    <mat-form-field class="ns-ui-select-dropdown"
+        appearance="outline"
+        color="accent"
+        floatLabel="always"
+        [ngClass]="{ 'empty-select': !form.controls[fieldFormControlName].value && !disabled}">
+        
+        <input matInput
+            [id]="fieldFormControlName"
+            (dateChange)="onDateChange($event)"
+            [formControlName]="fieldFormControlName"
+            [placeholder]="datePlaceholder"
+            [matDatepicker]="date"
+            [min]="startDate"
+            [max]="endDate"
+            [required]="required"
+            autocomplete="off"/>
+
+      <mat-datepicker-toggle matSuffix [for]="date"> </mat-datepicker-toggle>
+
+      <mat-datepicker #date
+        panelClass="mci-ui-date-picker-panel">
+      </mat-datepicker>
+
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.errors?.['matDatepickerParse']?.text &&
+                        form.get(fieldFormControlName)?.touched">
+        <mat-icon>error</mat-icon>
+        `Invalid Date, Date Format: {{ datePlaceholder }}`
+      </mat-error>
+
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.errors?.['required'] &&
+                            !form?.get(fieldFormControlName)?.errors?.['matDatepickerParse']?.text &&
+                            form?.get(fieldFormControlName)?.touched">
+          <mat-icon>error</mat-icon>
+          {{ labelName }} is required
+      </mat-error>
+
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.touched &&
+                    form?.get(fieldFormControlName)?.errors?.['matDatepickerMax']">
+        <mat-icon>error</mat-icon>
+        {{ minErrormessage || "Start Date should not exceed End Date" }}
+      </mat-error>
+
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.touched &&
+                    form?.get(fieldFormControlName)?.errors?.['matDatepickerMin']">
+        <mat-icon>error</mat-icon>
+        {{ maxErrormessage || "End Date should not be less than Start Date" }}
+      </mat-error>
+
+      <mat-error *ngIf="form.get(fieldFormControlName)?.errors?.['customerror']" style="font-size: 12px !important;">
+        {{fieldCustomErrorMessage}}
+      </mat-error>
+
+    </mat-form-field>
+  </div>
+
+  <!-- Date control end here -->
+
+  <!-------------------------------------------------------------------->
+  <!-- DateTime control start here -->
+  <div *ngIf="typeOfControl === CONTROL_TYPE.DATETIME">
+    <mat-label class="form-field-label">
+      {{ labelName }}
+      <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+    <mat-form-field
+        class="ns-ui-date-time"
+        appearance="outline"
+        color="accent"
+        floatLabel="always"
+        [ngClass]="{ 'empty-select': !form.controls[fieldFormControlName].value && !disabled}">
+      
+      <input matInput
+          [id]="fieldFormControlName"
+          [formControlName]="fieldFormControlName"
+          [placeholder]="dateTimePlaceholder"
+          [required]="required"
+          [readonly]="true"
+          [owlDateTime]="dtPicker"
+          [min]="startDateTime" 
+          [max]="endDateTime"
+          (dateTimeChange)="onDateTimeChange($event)"/>
+
+        <button mat-icon-button matSuffix [owlDateTimeTrigger]="dtPicker" tabindex="-1" aria-label="Open calendar">
+          <mat-icon class="calender">calendar_today</mat-icon>
+        </button>
+
+        <owl-date-time #dtPicker></owl-date-time>
+
+        <mat-error *ngIf="form?.get(fieldFormControlName)?.errors?.['required'] &&
+                              form?.get(fieldFormControlName)?.touched">
+          <mat-icon>error</mat-icon>
+          {{ labelName }} is required
+        </mat-error>
+
+        <mat-error *ngIf="form?.get(fieldFormControlName)?.hasError('invalidDateTime') &&
+                          form.get(fieldFormControlName)?.touched">
+            <mat-icon>error</mat-icon>
+            `Please enter the date in format: {{ dateTimePlaceholder }}`
+        </mat-error>
+
+        <mat-error *ngIf="form?.get(fieldFormControlName)?.touched &&
+                      form?.get(fieldFormControlName)?.errors?.['owlDateTimeMax']">
+          <mat-icon>error</mat-icon>
+          {{ minErrormessage || "Start Date Time cannot be after End Date Time" }}  
+        </mat-error>
+
+        <mat-error *ngIf="form?.get(fieldFormControlName)?.touched &&
+                      form?.get(fieldFormControlName)?.errors?.['owlDateTimeMin']">
+          <mat-icon>error</mat-icon>
+          {{ maxErrormessage || "End Date Time cannot be before Start Date Time" }}
+        </mat-error>
+
+    </mat-form-field>
+
+  </div>
+  <!-- DateTime control end here -->
+</form>

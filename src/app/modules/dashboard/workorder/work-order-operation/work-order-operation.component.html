@@ -1,0 +1,245 @@
+<!-- Created By: KTN8W (Vijay)
+  Updated By: KTN8W (Vijay)
+  Story: EFEINT2-1476 -->
+
+<div class="mat-dialog-title">
+    {{ data.title }}
+    <button class="close-icon" (click)="closeDialog()">
+        <mat-icon>cancel</mat-icon>
+    </button>
+</div>
+
+<mat-divider class="mat-dialog-divider"></mat-divider>
+
+<mat-dialog-content class="mat-dialog-content">
+    <form class="mat-dialog-form" *ngIf="loginUser !== 'I'">
+        <div class="row">
+            <div class="column">
+                <!-- OPERATION ID -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="OPERATION ID" fieldFormControlName="Activity" inputType="number" [disabled]="true"
+                    *ngIf="action === actions.UPDATE">
+                </ns-form-control>
+                <!-- WORKERS -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" labelName="Workers"
+                    [required]="true" fieldFormControlName="Workers" inputType="number" [maxlength]="3" [min]="1"
+                    minErrormessage="Workers should be Greater than 0">
+                </ns-form-control>
+            </div>
+            <div class="column">
+                <!-- DETAILS -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_AREA" labelName="Details"
+                    [required]="true" fieldFormControlName="Description" [characterLimit]="40" [rows]="1"
+                    [textAreaResize]="false" placeholder="Enter Description"
+                    [disabled]="workPlanData?.OprInd === 'X'?true:false">
+                </ns-form-control>
+                <!--Priority-->
+                <ns-form-control *ngIf="workPlanData.RepType ==='027'" [form]="operationsForm"
+                    [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" labelName="Priority" fieldFormControlName="PriorityDesc"
+                    [disabled]="true">
+                </ns-form-control>
+            </div>
+        </div>
+        <div class="row">
+            <div class="column">
+                <!-- PLANNED HOURS -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Planned Hours" [required]="true" fieldFormControlName="PlannedHours"
+                    [displayInputHint]="true" inputType="text" minErrormessage="Planned Hours should be Greater than 0"
+                    inputHintMessage="Planned Hours can be submitted with one decimal value">
+                </ns-form-control>
+
+                <!-- Actual Man Hours (Touch Time) -->
+
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Actual Man Hours (Touch Time)" [required]="true" fieldFormControlName="ActualHours"
+                    inputType="text" style="margin-top: 10px;" (keypress)="twoDecimalPointFilter($event)"
+                    [decimalsDigits]="3" [min]="0"></ns-form-control>
+
+                <!-- Machine Total Down Time -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Machine Total Down Time" fieldFormControlName="MDwntime" inputType="number"
+                    [maxlength]="3" [min]="0">
+                </ns-form-control>
+
+                <!-- TOTAL MAN HOURS SPENT -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Total Man Hours Spent" fieldFormControlName="totalManHours">
+                </ns-form-control>
+
+                <!-- Part Details -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Part Details" fieldFormControlName="partDetails" *ngIf="action === actions.UPDATE">
+                </ns-form-control>
+            </div>
+            <div class="column">
+                <div class="row" style="margin: 10px 0px;" *ngIf="partsList?.length">
+                    <mat-chip-list class="mat-chip-list">
+                        <mat-chip *ngFor="let chip of partsList; let i = index" [removable]="true" class="mat-chip">
+                            <div class="mat-chip-string">
+                                <div matLine>{{chip.partName}}( {{chip.partQuantity}} )</div>
+                            </div>
+                            <mat-icon matChipRemove *ngIf="chip.newPart" (click)="removeChip(i)">cancel</mat-icon>
+                        </mat-chip>
+                    </mat-chip-list>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <!-- Parts Consumed -->
+                        <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                            labelName="Part Number" fieldFormControlName="partsConsumed" [blockSpecialChar]="true">
+                        </ns-form-control>
+                    </div>
+                    <div class="col-md-4">
+                        <!-- Parts Qty -->
+                        <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                            labelName="Parts Qty" inputType="number" [min]="0" fieldFormControlName="partsQty">
+                        </ns-form-control>
+                    </div>
+                    <div class="col-md-3" style="margin-top: 28px;">
+                        <!-- ADD CLICK -->
+                        <ns-button name="ADD" [buttonStyle]="buttonStyle.ACCENT" [disabled]="!operationsForm.get('partsConsumed')?.value ||
+                                !operationsForm.get('partsQty')?.value" (buttonClick)="addClick()">
+                        </ns-button>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="column">
+                        <!-- LONG DETAILS -->
+                        <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" [form]="operationsForm"
+                            labelName="Long Details" fieldFormControlName="NewLongText" [rows]="8"
+                            placeholder="Enter Description" [textAreaResize]="false" [characterLimit]="1024">
+                        </ns-form-control>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="column">
+                        <!-- PREVIOUS DETAILS -->
+                        <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_AREA"
+                            labelName="Previous Details" fieldFormControlName="previousDetails" [rows]="8"
+                            [characterLimit]="1024" [textAreaResize]="false" *ngIf="action === actions.UPDATE">
+                        </ns-form-control>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="workPlanData?.FileMulti?.results.length > 0" class="row">
+            <h6>Selected Images:</h6>
+            <ul>
+                <li *ngFor="let image of workPlanData.FileMulti?.results" class="image-item">
+                    <img [src]="image ? createImageUrl(image.DocKey, image.FileName) : ''"
+                        [alt]="createFileName(image.FileName)" width="100" height="100" (click)="showImage(image)" />
+                    <span class="image-name" (click)="showImage(image)">
+                        {{ image.name }}
+                    </span>
+                    <button mat-icon-button class="delete-btn" (click)="deleteAttachment(image)"
+                        [hidden]="imageDeleteVisible(image.FileName, loginUser, uploadFlag, workPlanData?.Status)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="row">
+            <app-upload-attachment *ngIf="uploadFlag === 'X'"></app-upload-attachment>
+        </div>
+    </form>
+
+    <!-- Inspection WO Form -->
+
+    <form class="mat-dialog-form" *ngIf="loginUser === 'I'">
+        <div class="row">
+            <div class="column">
+                <!-- OPERATION ID -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="OPERATION ID" fieldFormControlName="Activity" inputType="number" [disabled]="true"
+                    *ngIf="action === actions.UPDATE">
+                </ns-form-control>
+                <!-- Priority -->
+                <ns-auto-complete-dropdown [form]="operationsForm" labelName="Priority" [required]="true"
+                    [inputValues]="OperationsPriority" inputValueLabel="PriorityKey" fieldFormControlName="Priority"
+                    (selectChange)="onPriorityChange($event)">
+                </ns-auto-complete-dropdown>
+            </div>
+            <div class="column">
+                <!-- DETAILS -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_AREA" labelName="Details"
+                    [required]="true" fieldFormControlName="Description" [characterLimit]="40" [rows]="1"
+                    [textAreaResize]="false" placeholder="Enter Description"
+                    [disabled]="workPlanData?.OprInd === 'X'?true:false">
+                </ns-form-control>
+            </div>
+        </div>
+        <div class="row">
+            <div class="column">
+                <!-- Priority description -->
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="Priority Description" [disabled]="true" fieldFormControlName="PriorityDesc">
+                </ns-form-control>
+
+                <!-- No of days -->
+
+                <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+                    labelName="No of Days" [disabled]="true" fieldFormControlName="NumOfDays">
+                </ns-form-control>
+            </div>
+            <div class="column">
+                <div class="row" style="margin-top: 10px;"> 
+                    <div class="column">
+                        <!-- LONG DETAILS -->
+                        <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" [form]="operationsForm"
+                            labelName="Long Details" fieldFormControlName="NewLongText" [rows]="8"
+                            placeholder="Enter Description" [textAreaResize]="false" [characterLimit]="1024">
+                        </ns-form-control>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="column">
+                        <!-- PREVIOUS DETAILS -->
+                        <ns-form-control [form]="operationsForm" [typeOfControl]="CONTROL_TYPE.TEXT_AREA"
+                            labelName="Previous Details" fieldFormControlName="previousDetails" [rows]="8"
+                            [characterLimit]="1024" [textAreaResize]="false" *ngIf="action === actions.UPDATE">
+                        </ns-form-control>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="workPlanData?.FileMulti?.results.length > 0" class="row">
+            <h6>Selected Images:</h6> 
+            <ul>
+                <li *ngFor="let image of workPlanData.FileMulti?.results" class="image-item">
+                    <img [src]="image ? createImageUrl(image.DocKey, image.FileName) : ''"
+                        [alt]="createFileName(image.FileName)" width="100" height="100" (click)="showImage(image)" />
+                    <span class="image-name" (click)="showImage(image)">
+                        {{ image.name }}
+                    </span>
+                    <button mat-icon-button class="delete-btn" (click)="deleteAttachment(image)"
+                        [hidden]="imageDeleteVisible(image.FileName, loginUser, uploadFlag, workPlanData?.Status)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div *ngIf="uploadFlag === 'X'" class="row">
+            <app-upload-attachment></app-upload-attachment>
+        </div>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="mat-dialog-actions">
+    <!-- <ns-button name="CLOSE" style="margin-right: 15px;" [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE"
+        (buttonClick)="closeDialog()">
+    </ns-button> -->
+    <ns-button name="REMOVE OPERATION" style="margin-right: 15px;" [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE"
+        *ngIf="action === actions.UPDATE && workPlanData?.OperationId !=='0010' && workPlanData?.Status !== 'COMPLETE' && workPlanData?.OprInd !== 'X'"
+        (buttonClick)="removeOperation()">
+    </ns-button>
+    <ns-button name="COMPLETE OPERATION" style="margin-right: 15px;" [buttonStyle]="buttonStyle.GHOST_SUCCESS"
+        [disabled]="operationsForm.invalid"
+        *ngIf="action === actions.UPDATE && workPlanData?.Status !== 'COMPLETE' && loginUser !='I'"
+        (buttonClick)="completeOperation()">
+    </ns-button>
+    <ns-button *ngIf="workPlanData?.Status !== 'COMPLETE'"
+        [name]="action === actions.CREATE ? 'CREATE OPERATION' : 'UPDATE OPERATION'" [buttonStyle]="buttonStyle.ACCENT"
+        [disabled]="operationsForm.invalid" (buttonClick)="createUpdateOperation()">
+    </ns-button>
+</mat-dialog-actions>

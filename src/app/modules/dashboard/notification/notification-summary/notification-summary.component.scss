@@ -1,0 +1,49 @@
+@import '../../../../../assets/scss/colors';
+
+.summary-btn{
+    margin-bottom: 20px !important;
+}
+
+.very-high { background-color: $danger; }
+.high { background-color: $orange; }
+.medium { background-color: $yellow; }
+.low { background-color: $green; }
+
+.notification-summary-priority-background {
+  text-align: center;
+  width: 100%;
+  height: 1.2rem;
+  border-radius: 0.15rem;
+  color: var(--white);
+}
+
+.text-Formate{
+    background-color: $danger;
+    width: 27px;
+    height: 23px;
+    border-radius: 6px;
+    text-align: center;
+    color: $white;
+    margin-right: 5px;
+}
+
+.notification-summary {
+  height: calc(100vh - 136px) !important;
+  overflow-y: auto !important;
+  padding: 20px 30px !important;
+}
+
+.form-actions {
+  justify-content: space-between !important;
+}
+
+.form-container-header{
+  position: relative;
+  margin-bottom: 1px;
+}
+
+.form-container-sub-header{
+  position: absolute;
+  right: 0px;
+  margin-right: 20px;
+}

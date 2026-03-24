@@ -1,0 +1,11 @@
+{
+    "firstname": "Byron",
+    "lastname": "Ferrell",
+    "email": "saptest01028432@nscorp.com",
+    "name": "SAPA0637",
+    "scopes": [
+      "openid",
+      "EAM_EFE!t29225.Admin"
+    ],
+    "displayName": "Byron Ferrell (SAPA0637)"
+  }

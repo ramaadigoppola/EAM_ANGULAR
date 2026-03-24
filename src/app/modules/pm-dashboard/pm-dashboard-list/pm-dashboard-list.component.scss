@@ -1,0 +1,24 @@
+.table-toolbar {
+    padding: 0px !important;
+    background-color: white;
+    height: 38px;
+    position: fixed;
+    right: 20px; /* Distance from the right side of the screen */
+    z-index: 1000; /* Ensures the button is on top of other content */
+  }
+  
+  .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; 
+      height: 20px; 
+      border-radius: 50%; 
+      border: 1px solid black; 
+      margin-right: 8px; 
+      vertical-align: middle;
+  }
+  
+  .material-icons {
+    font-size: 20px !important;
+  }

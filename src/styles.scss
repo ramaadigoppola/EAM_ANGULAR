@@ -1,0 +1,193 @@
+// @import '~ag-grid-community/styles/ag-grid.css';
+// @import '~ag-grid-community/styles/ag-theme-quartz.css';
+//@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
+
+@import "../node_modules/angular-calendar/css/angular-calendar.css";
+
+/** Material theme **/
+@import './assets/scss/ns-material.scss';
+
+/** sweet alerts **/
+@import './assets/scss/sweetalerts2-ns-theme';
+
+/** bootstrap utils **/
+$theme-colors: (
+  "primary": $gold,
+  "secondary": $darkgrey,
+  "success": $success,
+  "danger": $danger,
+  "danger-dark": $danger-dark,
+  "warning": $warning,
+  "info": $update,
+  "light": $light,
+  "dark": $black,
+  "medium-gray": $medium-gray,
+  "light-gold": $light-gold,
+  "dark-gold": $dark-gold,
+  "medium": $medium,
+  "super-light": $super-light,
+  "beige": $beige,
+  "pink": $pink,
+  "violet": $violet,
+  "brown":$brown
+);
+
+// @import "bootstrap/scss/functions";
+// @import "bootstrap/scss/variables";
+// @import "bootstrap/scss/mixins";
+// @import "bootstrap/scss/reboot";
+// @import "bootstrap/scss/grid";
+// @import 'bootstrap/scss/utilities';
+
+/** NG Toastr **/
+@import 'ngx-toastr/toastr';
+
+/** icons **/
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+/** Make sure you're using this guy if not delete it */
+//@import '~material-design-icons/iconfont/material-icons.css';
+
+/** main variables **/
+@import './assets/scss/colors';
+@import './assets/scss/fonts';
+
+/** custom ng-material **/
+@import './assets/scss/ns-overrides.scss';
+
+/** AG Grid Theme **/
+@import "assets/scss/ag-style";
+
+
+// ------------- Custom Components ----------- //
+
+@import "./assets/scss/components/buttons";
+@import "./assets/scss/components/inputs";
+@import "./assets/scss/components/radios";
+@import "./assets/scss/components/cards";
+@import "./assets/scss/components/tabs";
+@import "./assets/scss/components/forms";
+@import "./assets/scss/components/dialog";
+@import "./assets/scss/components/sweetalerts2";
+
+body, html{
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+
+  //font-family: $font-family-primary, $font-family-secondary !important;
+  font-family: "72", "72full", Arial, Helvetica, sans-serif !important;
+  font-size: 14px !important;
+  background-color: $beige !important;
+  caret-color: $gold;
+}
+
+/* scroll */
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: $super-light;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: $medium-gray;
+  outline: 1px solid $medium;
+}
+
+* {
+  scrollbar-color: $medium $super-light;
+  scrollbar-width: thin;
+}
+
+.filler {
+  flex: 1 1 auto;
+}
+
+/* Place Holder Styles */
+::-webkit-input-placeholder {
+  font-style: italic;
+}
+:-moz-placeholder {
+  font-style: italic;  
+}
+::-moz-placeholder {
+  font-style: italic;  
+}
+:-ms-input-placeholder {  
+  font-style: italic; 
+}
+
+.toast-top-center {
+  top: 20px; 
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast-container.toast-top-center .ngx-toastr {
+  width: 500px !important;
+}
+
+.user-text {
+  color: #034764;
+}
+
+
+
+//angular-calender
+/* Hide time labels and day columns */
+// .cal-time-label-column,
+// .cal-day-columns,
+// .cal-day-headers {
+//   display: none !important;
+// }
+
+// /* Keep only the all-day events section */
+// .cal-all-day-events {
+//   display: block !important;
+// }
+
+.cal-week-view .cal-day-headers {
+  padding-left: 0px !important;
+}
+
+.cal-week-view .cal-time-label-column {
+  width: 0px !important;
+}
+
+.cal-week-view .cal-all-day-events {
+  //height: calc(100vh - 245px) !important;
+  .cal-events-row {
+    margin-left: 0px !important;
+  }
+}
+
+.cal-time-events {
+  display: none !important;
+}
+
+// .cal-week-view .cal-all-day-events .cal-ends-within-week .cal-event {
+//   font-size: 10px !important;
+// }
+
+//Fixing angular calendar header at top 
+//Fixing header 
+
+.mwl-calendar-month-view,
+.mwl-calendar-week-view {
+  display: flex !important;
+  flex-direction: column !important;
+  height: calc(100vh - 185px) !important; 
+}
+
+.mwl-calendar-month-view div.cal-header,
+.mwl-calendar-week-view div.cal-day-headers {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important; 
+  background-color: #e7e7e2;
+}

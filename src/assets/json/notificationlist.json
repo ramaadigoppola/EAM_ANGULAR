@@ -1,0 +1,48 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "type": "ZMPM_EFE_NOTIFICATION_SRV.NotifList"
+                },
+                "EquipDesc": "I747",
+                "NotifTypeDesc": "7029834",
+                "Desc": "Inspection 1st round \nScore:",
+                "NotifNum": "51-715B",
+                "CreatedDateTime": "20240322",
+                "PriorityText": "1",
+                "ReportedByName": "OPEN"
+            },
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "type": "ZMPM_EFE_NOTIFICATION_SRV.NotifList"
+                },
+                "EquipDesc": "I747",
+                "NotifTypeDesc": "7029834",
+                "Desc": "attachment position lights not working",
+                "NotifNum": "51-715B",
+                "CreatedDateTime": "20240322",
+                "PriorityText": "5",
+                "ReportedByName": "OPEN"
+            },
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_NOTIFICATION_SRV/NotifListSet('10005274')",
+                    "type": "ZMPM_EFE_NOTIFICATION_SRV.NotifList"
+                },
+                "EquipDesc": "I747",
+                "NotifTypeDesc": "7029834",
+                "Desc": "bottom rotate, bumpers, missing",
+                "NotifNum": "51-715B",
+                "CreatedDateTime": "20240322",
+                "PriorityText": "0",
+                "ReportedByName": "OPEN"
+            }
+        ]
+    }
+}

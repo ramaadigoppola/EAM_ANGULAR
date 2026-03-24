@@ -1,0 +1,69 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOOperList"
+                },
+                "Plant": "I747",
+                "Name1": "AUSTELL",
+                "Orderid": "7029834",
+                "Activity": "0010",
+                "Description": "Inspection 1st round \nScore:",
+                "Equipment": "51-715B",
+                "Equidescr": "51-715B-FORKLIFT ATTACHMENT",
+                "CreatDate": "20240322",
+                "Priority": "1",
+                "Status": "OPEN",
+                "ComplDate": "20240517",
+                "Completed": "",
+                "FromDate": "",
+                "ToDate": ""
+            },
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOOperList"
+                },
+                "Plant": "I747",
+                "Name1": "AUSTELL",
+                "Orderid": "7029834",
+                "Activity": "0020",
+                "Description": "attachment position lights not working",
+                "Equipment": "51-715B",
+                "Equidescr": "51-715B-FORKLIFT ATTACHMENT",
+                "CreatDate": "20240322",
+                "Priority": "5",
+                "Status": "OPEN",
+                "ComplDate": "00000000",
+                "Completed": "",
+                "FromDate": "",
+                "ToDate": ""
+            },
+            {
+                "__metadata": {
+                    "id": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "uri": "https://newercqa.nscorp.com:9119/sap/opu/odata/sap/ZMPM_EFE_WORKORDER_SRV/IWOOperListSet('I747')",
+                    "type": "ZMPM_EFE_WORKORDER_SRV.IWOOperList"
+                },
+                "Plant": "I747",
+                "Name1": "AUSTELL",
+                "Orderid": "7029834",
+                "Activity": "0030",
+                "Description": "bottom rotate, bumpers, missing",
+                "Equipment": "51-715B",
+                "Equidescr": "51-715B-FORKLIFT ATTACHMENT",
+                "CreatDate": "20240322",
+                "Priority": "0",
+                "Status": "OPEN",
+                "ComplDate": "00000000",
+                "Completed": "",
+                "FromDate": "",
+                "ToDate": ""
+            }
+        ]
+    }
+}

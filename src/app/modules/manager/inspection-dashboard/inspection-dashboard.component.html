@@ -1,0 +1,10 @@
+  <div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid
+      [gridData]="gridData"
+      key="plantListing"
+      [columnDefinition]="columnDefs"
+      fileName="Inspection"
+      headerName="Inspection"
+      (rowClicked)="onRowClicked($event)">
+    </app-common-data-grid>
+  </div>

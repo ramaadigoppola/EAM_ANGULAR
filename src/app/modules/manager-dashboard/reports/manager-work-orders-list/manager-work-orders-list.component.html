@@ -1,0 +1,10 @@
+<!-- /Crated By: YXJ1R (Pallabi) -->
+<!-- ///Story:EFEINT2-1411_Work Order list screen Implementation (17/09/2024) -->
+<!-- //Implementation of Work Order list Styling   -->
+
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid [gridData]="gridData" [columnDefinition]="columnDefs" [fileName]="gridHeaderName"
+        [headerName]="gridHeaderName" [viewPortHeight]="viewPortHeight" [filterOpenComplete]="false"
+     multiSortKey="ctrl" (gridReady)="onGridReady($event)">
+    </app-common-data-grid>
+</div>

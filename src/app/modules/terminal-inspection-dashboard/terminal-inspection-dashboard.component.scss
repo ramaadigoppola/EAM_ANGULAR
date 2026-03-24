@@ -1,0 +1,25 @@
+@import "../../../assets/scss/colors";
+
+.gold {
+    color: $gold !important;
+}
+
+.container-header {
+    display: flex;
+    gap: 50px;
+    margin-left: 12px;
+}
+
+.box {
+    line-height: 18px;
+}
+
+.heading {
+    font-size: 11px;
+    color: $gray;
+}
+
+.value {
+    font-size: 13px;
+    color: $beige;
+}

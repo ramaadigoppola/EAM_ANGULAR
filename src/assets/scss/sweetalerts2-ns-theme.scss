@@ -1,0 +1,17 @@
+@import './colors';
+
+// CONFIRM BUTTON
+$swal2-confirm-button-border-radius: 0;
+$swal2-confirm-button-background-color: $gold;
+$swal2-confirm-button-color: $black;
+
+// CANCEL BUTTON
+$swal2-cancel-button-border: 1px solid $light;
+$swal2-cancel-button-border-radius: 0;
+$swal2-cancel-button-background-color: $white;
+$swal2-cancel-button-color: $danger-dark;
+
+// COMMON VARIABLES FOR CONFIRM AND CANCEL BUTTONS
+//$swal2-button-focus-box-shadow: 0 0 0 1px $swal2-background, 0 0 0 2px $light-gold;
+
+@import 'sweetalert2/src/sweetalert2';

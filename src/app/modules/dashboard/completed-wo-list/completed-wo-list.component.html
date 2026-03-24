@@ -1,0 +1,17 @@
+<app-filter-section *ngIf="showFilters"
+    [startDate]="fromDate" 
+    [endDate]="toDate" 
+    (filterApplied)="getCompleteWO($event)">
+</app-filter-section>
+
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid 
+        [gridData]="gridData" 
+        [columnDefinition]="columnDefs" 
+        [fileName]="gridHeaderName"
+        [headerName]="gridHeaderName" 
+        [viewPortHeight]="viewPortHeight" 
+        [filterOpenComplete]="false"
+        (rowClicked)="onRowClick($event)">
+    </app-common-data-grid>
+</div>

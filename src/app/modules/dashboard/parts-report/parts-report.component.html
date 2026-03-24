@@ -1,0 +1,18 @@
+<app-filter-section 
+      [startDate]="date7DaysAgo" 
+      [endDate]="todaysDate" 
+      (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+
+<div class="flex-fill overflow-hidden grid-spacing">
+  <app-common-data-grid 
+      [gridData]="gridData" 
+      [columnDefinition]="columnDefs" 
+      fileName="Parts Report"
+      headerName="Parts Report" 
+      [viewPortHeight]="viewPortHeight" 
+      [filterOpenComplete]="false"
+      (gridReady)="onGridReady($event)"
+      [columnsToExportRaw]="columnsToExportRaw">
+  </app-common-data-grid>
+</div>

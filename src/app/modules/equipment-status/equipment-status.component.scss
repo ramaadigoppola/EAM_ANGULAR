@@ -1,0 +1,15 @@
+.work-order-link {
+  color: #0000FF;
+  /* Default text color */
+  text-decoration: none;
+  /* No underline initially */
+  cursor: pointer;
+  /* Pointer cursor for better UX */
+  display: inline-block;
+  /* Ensures text-decoration applies properly */
+}
+
+.ag-cell:hover .work-order-link {
+  text-decoration: underline;
+  /* Underline on column hover */
+}

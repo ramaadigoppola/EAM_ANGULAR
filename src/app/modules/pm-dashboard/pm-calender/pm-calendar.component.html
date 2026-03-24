@@ -1,0 +1,49 @@
+<!-- Created By: YXJ1R (Pallabi)
+Story: EFEINT2-1572-->
+<div class="mat-dialog-title">
+    {{ data.title }}
+    <button class="close-icon" (click)="closeDialog()">
+      <mat-icon>cancel</mat-icon>
+    </button>
+  </div>
+  
+  <mat-divider class="mat-dialog-divider"></mat-divider>
+  
+  <mat-dialog-content class="mat-dialog-content">
+    <form class="mat-dialog-form" [formGroup]="maintenanceForm">
+      <div class="row">
+        <div class="column">
+  
+          <!-- EQUIPMENT -->
+          <ns-auto-complete-dropdown [form]="maintenanceForm" labelName="EQUIPMENT" [required]="true"
+            [inputValues]="equipmentList" inputValueLabel="EQKTX" fieldFormControlName="equipment">
+          </ns-auto-complete-dropdown>
+  
+          <!-- Interval -->
+          <ns-auto-complete-dropdown [form]="maintenanceForm" labelName="Interval" [required]="true"
+            [inputValues]="intervalList" inputValueLabel="label" fieldFormControlName="interval">
+          </ns-auto-complete-dropdown>
+  
+          <div style="margin-top: 40px;"></div>
+
+          <p class="section-title">DATE</p>
+          <mat-divider class="divider"></mat-divider>
+          <ns-form-control [typeOfControl]="CONTROL_TYPE.DATE" [form]="maintenanceForm" [required]="true"
+            labelName="Planned Start Date" fieldFormControlName="plannedStartDate" [startDate]="todaysDate">
+          </ns-form-control>
+  
+          <!-- shift -->
+          <ns-auto-complete-dropdown [form]="maintenanceForm" labelName="Shift" [required]="true"
+            [inputValues]="shiftList" inputValueLabel="name" fieldFormControlName="shift">
+          </ns-auto-complete-dropdown>
+        </div>
+      </div>
+  
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end" class="mat-dialog-actions">
+    <ns-button [name]="action === actions.CREATE ? 'SAVE' : 'UPDATE'" [buttonStyle]="buttonStyle.ACCENT"
+      [disabled]="maintenanceForm.invalid" (buttonClick)="createCalendarReport()">
+    </ns-button>
+  </mat-dialog-actions>

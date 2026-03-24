@@ -1,0 +1,13 @@
+<div class="d-flex flex-column">
+    <div class="matToolBar pt-md-2 pt-lg-2">
+        <img alt="NS Logo" class="align-middle nsLogo py-lg-0 pl-md-4 pl-lg-0 mx-md-2 mx-lg-2 pr-md-4 pr-lg-4" 
+            src="../../../../assets/images/NS_Logo_With_Label.png"
+            (click)="navigateHomeScreen()">
+        <span *ngFor="let row of sideNavigationMenu; let i = index;" class="menuItems pt-lg-3">
+            <span class="pl-lg-3" style="color: #F4BA05; font-weight: bold; margin-left: 10px;"> {{row.name}} </span>
+        </span>
+        <span style="float: right; cursor: pointer; margin-right: 10px;">
+            <app-user></app-user>
+        </span>
+    </div>
+</div>

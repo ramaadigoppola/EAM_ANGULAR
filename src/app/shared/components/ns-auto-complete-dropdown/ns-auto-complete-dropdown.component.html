@@ -1,0 +1,59 @@
+<div class="ns-input-container">
+    <mat-label class="form-field-label">
+        {{labelName}}
+        <span class="asterisk" *ngIf="required">*</span>
+    </mat-label>
+    <mat-form-field #formField
+                    appearance="outline"
+                    color="accent"
+                    class="ns-ui-select-dropdown"
+                    [formGroup]="form"
+                    floatLabel="always"
+                    [ngClass]="{'empty-select': !form.controls[fieldFormControlName].value && !disabled}">
+  
+      <input  #autoCompleteInput
+              type="text"
+              aria-label="labelName"
+              matInput
+              [required]="required"
+              (focusout)="onFocusOut()"
+              [formControlName]="fieldFormControlName"
+              [matAutocomplete]="auto"
+              placeholder="Search">
+  
+      <mat-icon matSuffix>arrow_drop_down</mat-icon>
+  
+      <mat-autocomplete #auto="matAutocomplete"
+                        [displayWith]="displayWith.bind(this)"
+                        autoActiveFirstOption
+                        [panelWidth]="panelWidth"
+                        (opened)="onOpenChanged(true)"
+                        (closed)="onOpenChanged(false)"
+                        [disableRipple]="true"
+                        (optionSelected)="onSelectionChange($event)">
+
+          <mat-option *ngFor="let option of filteredOptions | async" [value]="option"
+            [ngClass]="{'highlight': isSelected(option)}">
+            {{ inputValueLabel? option[inputValueLabel]: option }}
+          </mat-option>
+  
+          <mat-option class="no-result-found"
+                      *ngIf="!(filteredOptions | async)?.length"
+                      [value]="false"
+                      [disabled]="true">
+            No Results Found
+          </mat-option>
+  
+      </mat-autocomplete>
+  
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.errors?.['required']">
+        {{labelName}} is required.
+      </mat-error>
+  
+      <mat-error *ngIf="form?.get(fieldFormControlName)?.errors?.['customerror']">
+        {{fieldCustomErrorMessage}}
+      </mat-error>
+  
+    </mat-form-field>
+  
+  </div>

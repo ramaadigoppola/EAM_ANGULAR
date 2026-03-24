@@ -1,0 +1,17 @@
+<app-filter-section 
+      [startDate]="date7DaysAgo" 
+      [endDate]="todaysDate" 
+      [startMaxDate]="startMaxDate" 
+      [endMaxDate]="endMaxDate"
+      (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+<div class="flex-fill overflow-hidden grid-spacing">
+  <app-common-data-grid 
+      [gridData]="gridData" 
+      [columnDefinition]="columnDefs"
+      fileName="Equipment Status HR by HR Report" 
+      headerName="Equipment Status Tracker" 
+      [viewPortHeight]="viewPortHeight"
+      [filterOpenComplete]="false">
+  </app-common-data-grid>
+</div>

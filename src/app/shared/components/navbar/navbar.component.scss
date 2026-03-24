@@ -1,0 +1,74 @@
+
+  @import '../../../../assets/scss/colors';
+
+  main {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  
+  .nav-item {
+    //border-left: 10px solid #333333;
+    cursor: pointer;
+  }
+  
+  .childLink {
+    padding-left: 40px;
+  }
+  
+  .nav-link {
+    color: #BFBFBF !important; //FEFEFE
+    font-family: Roboto, sans-serif;
+
+    // white-space: nowrap;
+    // overflow: hidden; 
+    // text-overflow: ellipsis;
+    // max-width: 247px;
+    // display: block;
+  }
+  
+  .nav-link:hover {
+    background-color: #575755 !important;
+    border-radius: 0px;
+  }
+  
+  .icon {
+    width: 16px;
+    height: 16px;
+    font-size: 0.70rem;
+    margin-right: 10px;
+  }
+  
+  .plant-icon {
+    width: 30px;
+    height: 30px;
+    margin-left: 6px;
+  }
+
+  .plant-name {
+    font-size: 18px;
+    margin-left: 10px;
+    color: $gold;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif !important;
+  }
+
+  .plant-name:hover {
+    text-decoration: underline !important;
+    cursor: pointer;
+  }
+  
+  .active {
+    background-color: $light-black !important;
+    //background-color: transparent !important;
+    border-radius: 0px;
+    pointer-events: none;
+    color: $gold !important;
+  }
+  
+  .activeLI {
+    //border-left: 10px solid $gold !important;
+  }
+
+
+
+  
+  

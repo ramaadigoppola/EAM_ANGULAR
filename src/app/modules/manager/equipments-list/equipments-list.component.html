@@ -1,0 +1,23 @@
+<h4 class="font-weight-bold" style="background-color: #555650; padding: 10px;">
+    <span style="color: #F4BA05; padding-left: 12px !important;">{{plantName}}</span>
+    <button class="close-icon" (click)="onClose()">
+        <mat-icon>close</mat-icon>
+    </button>
+</h4>
+<mat-dialog-content class="body-content">
+    <app-common-data-grid 
+        [gridData]="gridData" 
+        key="equipmentListing"
+        [columnDefinition]="columnDefs" 
+        fileName="Equipment List"
+        headerName="Equipments"
+        [viewPortHeight]="viewPortHeight">
+    </app-common-data-grid>
+</mat-dialog-content>
+<!-- <mat-dialog-actions align="end" class="btnDialogActions">
+    <button mat-button color="primary" [mat-dialog-close]="true">CLOSE</button>
+    <button class="bg-button-primary font-weight-bold rounded" 
+        mat-flat-button type="button" [mat-dialog-close]="true">
+        CLOSE
+    </button>
+</mat-dialog-actions> -->

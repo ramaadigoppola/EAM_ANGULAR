@@ -1,0 +1,13 @@
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid [gridData]="gridData" 
+        [columnDefinition]="columnDefs" 
+        fileName="Equipment status list"
+        headerName="Equipment status list" 
+        [viewPortHeight]="viewPortHeight" 
+        [filterOpenComplete]="false"
+        [fieldMapping]="{ 'REASON': 'LONGTXT' }"
+        [columnsToExportRaw]="columnsToExportRaw"
+        (rowClicked)="onRowClick($event)"
+        [isEquipmentStatusReport]="isEquipmentStatusReport">
+    </app-common-data-grid>
+</div>

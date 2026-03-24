@@ -1,0 +1,21 @@
+<!-- /Crated By: YXJ1R (Pallabi) -->
+<!-- ///Story: EFEINT2-1394 - Terminal Notification List (03/09/2024) -->
+<!-- //Implementation of Notification List Styling   -->
+
+<app-filter-section *ngIf="plantName === '*'"
+      [startDate]="date7DaysAgo" 
+      [endDate]="todaysDate" 
+      (filterApplied)="onFilterApplied($event)">
+</app-filter-section>
+
+<div class="flex-fill overflow-hidden grid-spacing">
+    <app-common-data-grid
+      [gridData]="gridData"
+      [columnDefinition]="columnDefs"
+      fileName="Notification List"
+      headerName="Notification List"
+      (rowClicked)="onRowClick($event)"
+      [viewPortHeight]="viewPortHeight"
+      [filterOpenComplete]="false">
+    </app-common-data-grid>
+  </div>

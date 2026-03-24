@@ -1,0 +1,246 @@
+<!-- Crated By: KTN8W (Bandaru)
+https://nscorp.atlassian.net/browse/EFEINT2-1417 - 09/27/2024
+Implementation of resuable component - Template design for input form -->
+
+<mat-toolbar class="form-header">
+    {{ type === 'CREATE' ? 'Create Notification' : 'Edit Notification' }}
+</mat-toolbar>
+
+<div class="notification-create">
+    <form [formGroup]="notificationForm">
+         <!-- REQUIRED INFORMATION Starts -->
+        <div class="form-section">
+            <h6 class="form-section-header">REQUIRED INFORMATION</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="column">
+                    <!-- NOTIFICATION TYPE -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="NOTIFICATION TYPE"
+                        [required]="true"
+                        [inputValues]="notificationTypeList"
+                        inputValueLabel="name"
+                        fieldFormControlName="notificationType"
+                        (selectChange)="getNotificationType($event)"
+                        [disabled]="type !== 'CREATE'">
+                    </ns-auto-complete-dropdown>
+                    
+                    <!-- EQUIPMENT -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="EQUIPMENT"
+                        [required]="true"
+                        [inputValues]="equipmentList"
+                        inputValueLabel="EQKTX"
+                        fieldFormControlName="equipment"
+                        (selectChange)="onEquipmentChange($event)" >
+                    </ns-auto-complete-dropdown>
+
+                    <!-- SUB EQUIPMENT -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="SUB EQUIPMENT"
+                        [inputValues]="subEquipmentList"
+                        inputValueLabel="EQKTX"
+                        fieldFormControlName="subEquipment"
+                        [disabled]="isSubEquipment" >
+                    </ns-auto-complete-dropdown>
+                </div>
+
+                <div class="column">
+                    <!-- SHORT DESCRIPTION -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" 
+                            [form]="notificationForm" 
+                            labelName="SHORT DESCRIPTION"
+                            fieldFormControlName="shortDescription" 
+                            [rows]="12" 
+                            placeholder="Enter Description"
+                            [textAreaResize]="false"
+                            [required]="true"
+                            [characterLimit]="40">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ADDITIONAL INFORMATION -->
+        <div class="form-section">
+            
+            <h6 class="form-section-header">ADDITIONAL INFORMATION</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="column">
+                    <!-- CATEGORY -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="CATEGORY"
+                        [inputValues]="categoryList"
+                        inputValueLabel="Kurztext"
+                        fieldFormControlName="category"
+                        (selectChange)="onCategoryChange($event)">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="column">
+                    <!-- PART -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="FAILED COMPONENT"
+                        [inputValues]="categoryPartList"
+                        inputValueLabel="Kurztext"
+                        [disabled]="true"
+                        fieldFormControlName="categoryPart"
+                        [required]="notificationForm.get('category')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIME -->
+        <div class="form-section">
+            <h6 class="form-section-header">TIME</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="custom-column col-4">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" 
+                        [form]="notificationForm" 
+                        labelName="DATE ISSUE DETECTED"
+                        fieldFormControlName="dateIssueDetected">
+                    </ns-form-control>
+                </div>
+                <div class="custom-column col-4">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" 
+                        [form]="notificationForm" 
+                        labelName="TIME EQUIPMENT WENT DOWN"
+                        fieldFormControlName="equipWentDown" 
+                        [required]="true"
+                        [startDateTime]="notificationForm.get('dateIssueDetected')?.value"
+                        maxErrormessage="The date should not be earlier than date issue detected">
+                    </ns-form-control>
+                </div>
+                <div class="custom-column col-4">
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.DATETIME" 
+                        [form]="notificationForm" 
+                        labelName="ESTIMATED RETURN TO SERVICE"
+                        fieldFormControlName="estReturnToService" 
+                        [required]="true"
+                        [startDateTime]="notificationForm.get('equipWentDown')?.value"
+                        maxErrormessage="The date should not be earlier than Time Equip. Went Down">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+
+        <!-- REQUEST DETAILS -->
+        <div class="form-section">
+            <h6 class="form-section-header">REQUEST DETAILS</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="column">
+                    <!-- REQUEST TYPE -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="REQUEST TYPE"
+                        [inputValues]="requestType"
+                        inputValueLabel="Kurztext"
+                        fieldFormControlName="requestType">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="column">
+                    <!-- REPORTED BY -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="REPORTED BY"
+                        [inputValues]="reportedBy"
+                        inputValueLabel="NameText"
+                        fieldFormControlName="reportedBy">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHAT HAPPENED -->
+        <div class="form-section">
+            <h6 class="form-section-header">WHAT HAPPENED</h6>
+            <mat-divider class="divider"></mat-divider>
+
+            <div class="row">
+                <div class="custom-column col-4">
+                    <!-- ISSUE-->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="ISSUE"
+                        [inputValues]="issueCodes"
+                        inputValueLabel="Kurztext"
+                        fieldFormControlName="issue">
+                    </ns-auto-complete-dropdown> 
+                </div>
+                <div class="custom-column col-4">
+                    <!-- CAUSE -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="CAUSE"
+                        [inputValues]="causeCodes"
+                        inputValueLabel="Kurztext"
+                        [disabled]="true"
+                        fieldFormControlName="cause"
+                        [required]="notificationForm.get('issue')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+                <div class="custom-column col-4">
+                    <!-- ACTIVITY -->
+                    <ns-auto-complete-dropdown [form]="notificationForm"
+                        labelName="ACTIVITY"
+                        [inputValues]="activityCodes"
+                        inputValueLabel="Kurztext"
+                        [disabled]="true"
+                        fieldFormControlName="activity"
+                        [required]="notificationForm.get('cause')?.value">
+                    </ns-auto-complete-dropdown>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL DETAILS -->
+        <div class="form-section">
+            <h6 class="form-section-header">ADDITIONAL DETAILS</h6>
+            <mat-divider class="divider"></mat-divider>
+            <div class="row" *ngIf="type ==='UPDATE' && notificationForm.get('previousData')?.value">
+                <div class="column">
+                    <!--  PREVIOUS DATA ADDITIONAL DETAILS -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" 
+                            [form]="notificationForm" 
+                            labelName="PREVIOUS DATA"
+                            fieldFormControlName="previousData" 
+                            [rows]="6" 
+                            [textAreaResize]="true"
+                            [disabled]="true"
+                            [displayCharacterLimit]="false">
+                    </ns-form-control>
+                </div>
+            </div>
+            <div class="row">
+                <div class="column">
+                    <!-- PLEASE PROVIDE ADDITIONAL DETAILS -->
+                    <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_AREA" 
+                            [form]="notificationForm" 
+                            labelName="PLEASE PROVIDE ADDITIONAL DETAILS"
+                            placeholder="Enter Description" 
+                            fieldFormControlName="additionalDetails" 
+                            [rows]="6" 
+                            [textAreaResize]="false"
+                            [characterLimit]="256">
+                    </ns-form-control>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="form-actions ns-ui-button-group">
+    <ns-button name="CANCEL" *ngIf="type !== 'CREATE'"
+        [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE" 
+        (buttonClick)="notificationCancel()">
+    </ns-button>
+
+    <ns-button [name]="type === 'CREATE' ? 'CREATE NOTIFICATION' : 'UPDATE NOTIFICATION'"
+        [buttonStyle]="buttonStyle.ACCENT"
+        (buttonClick)="createNotification()"
+        [disabled]="notificationForm.invalid">
+    </ns-button>
+  </div>

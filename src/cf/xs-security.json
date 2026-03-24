@@ -1,0 +1,99 @@
+{
+  "xsappname": "EAM_EFE",
+  "tenant-mode": "dedicated",
+  
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Mechanic",
+      "description": "Mechanic"
+    },
+    {
+      "name": "$XSAPPNAME.Inspector",
+      "description": "Inspector"
+    },
+    {
+      "name": "$XSAPPNAME.Manager",
+      "description": "Manager"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Administrator"
+    }
+   
+  ],
+  "role-templates": [
+    {
+      "name": "EAM_FIELD_EQUIP_MANAGER",
+      "description": "EAM Field Equipment Manager",
+      "scope-references": [
+        "$XSAPPNAME.Manager"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_ADMIN",
+      "description": "EAM Field Equipment Admin",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_MECHANIC",
+      "description": "EAM Field Equipment Mechanic",
+      "scope-references": [
+       "$XSAPPNAME.Mechanic"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_INSPECTOR",
+      "description": "EAM Field Equipment Inspector",
+      "scope-references": [
+        "$XSAPPNAME.Inspector"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "EAM_FIELD_EQUIP_BTP_MANAGER",
+      "description": " EAM Field Equipment Manager",
+      "role-template-references": [
+        "$XSAPPNAME.EAM_FIELD_EQUIP_MANAGER"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_BTP_ADMIN",
+      "description": " EAM Field Equipment Admin",
+      "role-template-references": [
+        "$XSAPPNAME.EAM_FIELD_EQUIP_ADMIN"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_BTP_MECHANIC",
+      "description": " EAM Field Equipment Mechanic",
+      "role-template-references": [
+        "$XSAPPNAME.EAM_FIELD_EQUIP_MECHANIC"
+      ]
+    },
+    {
+      "name": "EAM_FIELD_EQUIP_BTP_INSPECTOR",
+      "description": " EAM Field Equipment Inspector",
+      "role-template-references": [
+        "$XSAPPNAME.EAM_FIELD_EQUIP_INSPECTOR"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "token-validity": 900,
+    "redirect-uris": [
+    "https://eam_efe_dev.cfapps.us10.hana.ondemand.com/login/callback",
+    "https://eam_efe_qa.cfapps.us10.hana.ondemand.com/login/callback",
+    "https://eam_efe_preprod.cfapps.us10.hana.ondemand.com/login/callback",
+    "https://eam_efe_preprod_901.cfapps.us10.hana.ondemand.com/login/callback",
+    "https://eam_efe.cfapps.us10.hana.ondemand.com/login/callback"
+    ],
+    "credential-types": [
+      "binding-secret",
+      "x509"
+    ]
+  },
+  "xsenableasyncservice": "true"
+}

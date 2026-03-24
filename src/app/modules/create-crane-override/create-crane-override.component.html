@@ -1,0 +1,150 @@
+<mat-toolbar class="form-header"> CRANE OVERRIDE </mat-toolbar>
+
+<div class="craneoverride-create">
+  <form [formGroup]="craneoverrideForm">
+    <!-- Equipment Selection -->
+    <div class="form-section">
+      <div class="row justify-center">
+        <div class="equipment-center">
+          <ns-auto-complete-dropdown
+            [form]="craneoverrideForm"
+            labelName="EQUIPMENT"
+            [required]="true"
+            [inputValues]="equipmentList"
+            inputValueLabel="EQKTX"
+            fieldFormControlName="equipment"
+            (selectChange)="onEquipmentChange($event)">
+          </ns-auto-complete-dropdown>
+        </div>
+      </div>
+
+      <!-- Last 3 Overrides Section - Always visible but empty until equipment selected -->
+      <h3 class="form-section-header">Last 3 Overrides</h3>
+      <mat-divider class="divider"></mat-divider>
+      <div class="last-3-overrides">
+        <div class="flex-fill overflow-hidden grid-spacing grid_height">
+          <app-common-data-grid
+            [gridData]="gridData"
+            [columnDefinition]="columnDefs"
+            fileName="Crane Override Report"
+            headerName="Overrides"
+            [viewPortHeight]="viewPortHeight">
+          </app-common-data-grid>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-header">Create Crane Override</h3>
+      <mat-divider class="divider"></mat-divider>
+    
+      <div class="row form-columns">
+        <!-- First Column -->
+        <div class="column first-column">
+          <ns-auto-complete-dropdown
+            [form]="craneoverrideForm"
+            labelName="CATEGORY"
+            [required]="true"
+            [inputValues]="orCategoryList"
+            inputValueLabel="Kurztext"
+            fieldFormControlName="category"
+            (selectChange)="onCategoryChange($event)">
+          </ns-auto-complete-dropdown>
+    
+          <div class="custom-column">
+            <ns-form-control
+              [typeOfControl]="CONTROL_TYPE.DATETIME"
+              [form]="craneoverrideForm"
+              labelName="Date/Time"
+              fieldFormControlName="craneORDateCreation"
+              [required]="true"
+              [startDateTime]="minDateTime"
+              [endDateTime]="maxDateTime"
+              (dateTimeChange)="dateValidation($event)"
+              >
+            </ns-form-control>
+          </div>
+        </div>
+    
+        <!-- Second Column -->
+        <div class="column second-column">
+          <div *ngIf="craneoverrideForm.get('category')?.value">
+            <ns-multi-select-dropdown
+              [form]="craneoverrideForm"
+              labelName="Sub Category"
+              [required]="true"
+              [inputValues]="subCategoryList"
+              inputValueLabel="Kurztext"
+              [multiple]="true"
+              fieldFormControlName="subCategory">
+            </ns-multi-select-dropdown>
+          </div>
+    
+          <div *ngIf="craneoverrideForm.get('subCategoryReason')?.enabled">
+            <ns-form-control
+              [typeOfControl]="CONTROL_TYPE.TEXT_AREA"
+              [form]="craneoverrideForm"
+              labelName="Sub Category Reason"
+              fieldFormControlName="subCategoryReason"
+              [rows]="3"
+              [textAreaResize]="false"
+              [required]="true"
+              [characterLimit]="10">
+            </ns-form-control>
+          </div>
+    
+          <div *ngIf="craneoverrideForm.get('boxNum')?.enabled">
+            <ns-form-control
+              [typeOfControl]="CONTROL_TYPE.TEXT_INPUT"
+              [form]="craneoverrideForm"
+              labelName="Box Number"
+              fieldFormControlName="boxNum"
+              [required]="true"
+              [maxlength]="10">
+            </ns-form-control>
+          </div>
+    
+          <ns-form-control
+            [typeOfControl]="CONTROL_TYPE.TEXT_AREA"
+            [form]="craneoverrideForm"
+            labelName="Reason for Override"
+            fieldFormControlName="shortDescription"
+            [rows]="5"
+            placeholder="Enter Reason for Override"
+            [textAreaResize]="false"
+            [required]="true"
+            [characterLimit]="256">
+          </ns-form-control>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Action Buttons -->
+<div class="form-actions ns-ui-button-group">
+  <!-- Create New Override button - Shows only when equipment is selected -->
+  <ng-container *ngIf="showCreateNewOverride">
+    <ns-button
+      name="CREATE NEW OVERRIDE"
+      [buttonStyle]="buttonStyle.ACCENT"
+      (buttonClick)="createNewOR()">
+    </ns-button>
+  </ng-container>
+
+  <!-- Submit and Cancel buttons - Show after clicking Create New Override -->
+  <ng-container *ngIf="showSubmitCancel">
+    <ns-button
+      name="CANCEL"
+      [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE"
+      (buttonClick)="craneoverrideCancel()">
+    </ns-button>
+
+    <ns-button
+      name="SUBMIT CRANE OVERRIDE"
+      [buttonStyle]="buttonStyle.ACCENT"
+      (buttonClick)="submitCreatedNewOR()"
+      [disabled]="craneoverrideForm.invalid">
+    </ns-button>
+  </ng-container>
+</div>

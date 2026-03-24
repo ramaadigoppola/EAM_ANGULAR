@@ -1,0 +1,52 @@
+<mat-toolbar class="form-header">
+  Create Daily Inspection Work Order
+</mat-toolbar>
+
+<div class="work-order-create">
+  <form [formGroup]="workOrderForm">
+    <!-- REQUIRED INFORMATION Starts -->
+    <div class="form-section">
+      <h6 class="form-section-header">REQUIRED INFORMATION</h6>
+      <mat-divider class="divider"></mat-divider>
+
+      <div class="row">
+        <div class="column">
+          <!-- Work Order TYPE -->
+          <ns-form-control [typeOfControl]="CONTROL_TYPE.TEXT_INPUT" [form]="workOrderForm" labelName="WORK ORDER TYPE"
+            fieldFormControlName="workOrderType" [required]="true" [disabled]="true">
+          </ns-form-control>
+        </div>
+
+        <div class="column">
+          <!-- EQUIPMENT -->
+          <ns-auto-complete-dropdown [form]="workOrderForm" labelName="EQUIPMENT" [required]="true"
+            [inputValues]="equipmentList" inputValueLabel="EQKTX" fieldFormControlName="equipment">
+          </ns-auto-complete-dropdown>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h6 class="form-section-header">Check item(s) where defect is found / Check item(s) that requires follow up Work
+        Order</h6>
+      <mat-divider class="divider"></mat-divider>
+      <div>
+        <mat-selection-list  #selectionList [(ngModel)]="selectedRecords" (selectionChange)="onSelectionChange($event)"
+          formControlName="selectedItems">
+          <mat-list-option *ngFor="let list of dailyInspectionList"
+            [value]="list">{{list.seqno}}&nbsp;&nbsp;&nbsp;{{list.Item}}</mat-list-option>
+        </mat-selection-list>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<div class="form-actions ns-ui-button-group">
+  <ns-button name="CANCEL" [buttonStyle]="buttonStyle.GHOST_DESTRUCTIVE" (buttonClick)="cancelWO()">
+  </ns-button>
+
+  <ns-button name="SUBMIT DAILY INSPECTION" [buttonStyle]="buttonStyle.ACCENT" (buttonClick)="createNewWO()"
+    [disabled]="workOrderForm && workOrderForm.invalid">
+  </ns-button>
+</div>

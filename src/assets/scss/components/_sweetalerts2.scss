@@ -1,0 +1,21 @@
+@use '../colors' as ns-ui-colors;
+
+/* Custom styles for SweetAlert buttons */
+.swal2-confirm-button {
+    color: $black !important;
+    background-color: $gold !important;
+}
+
+.swal2-cancel-button {
+    border: 1px solid $light;
+    background-color: $white !important;
+    color: $danger !important;
+}
+
+.swal2-confirm-button:hover {
+    background-color: map-get(ns-ui-colors.$ns-gold, 500) !important;
+}
+
+.swal2-cancel-button:hover {
+    color: $danger !important;
+}

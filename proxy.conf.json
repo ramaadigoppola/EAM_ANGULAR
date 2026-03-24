@@ -1,0 +1,10 @@
+{
+    "/sap/*": {
+      "target": "https://eam_efe_qa.cfapps.us10.hana.ondemand.com",
+      "secure": false,
+      "changeOrigin":true,
+      "pathRewrite": {
+        "^/api": ""
+      }
+    }
+}
